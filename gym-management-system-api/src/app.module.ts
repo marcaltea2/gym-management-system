@@ -4,6 +4,8 @@ import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { validate } from './config/env.validation.js';
+import { PrismaService } from './database/prisma.service.js';
+import { DatabaseModule } from './database/database.module.js';
 
 @Module({
   imports: [
@@ -12,8 +14,9 @@ import { validate } from './config/env.validation.js';
       envFilePath: '.env',
       validate,
     }),
+    DatabaseModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, PrismaService],
 })
 export class AppModule {}

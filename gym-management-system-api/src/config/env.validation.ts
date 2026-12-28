@@ -11,16 +11,11 @@ const envSchema = z.object({
     .string()
     .url()
     .default('http://localhost:3001'),
+
+  DATABASE_URL: z.string().min(1),
+  DATABASE_URL_UNPOOLED: z.string().min(1),
 });
 
 export function validate(config: Record<string, unknown>) {
-  const result = envSchema.safeParse(config);
-
-  if (!result.success) {
-    throw new Error(
-      `Environment validation failed:\n${result.error.message}`,
-    );
-  }
-
-  return result.data;
+  return envSchema.parse(config);
 }

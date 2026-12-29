@@ -1,0 +1,29 @@
+model Branch {
+  id         String @id @default(uuid()) @db.Uuid
+  tenantId   String @db.Uuid
+  name       String
+  code       String
+  address    String?
+  city       String?
+  province   String?
+  postalCode String?
+  phone      String?
+  email      String?
+  isMain     Boolean @default(false)
+  isActive   Boolean @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  tenant     Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  users      BranchUser[]
+  members    Member[]
+  plans      MembershipPlan[]
+  subscriptions MemberSubscription[]
+  invoices   Invoice[]
+  payments   Payment[]
+  attendances Attendance[]
+  lockers    Locker[]
+  @@unique([tenantId, id])
+  @@unique([tenantId, code])
+  @@index([tenantId, isActive])
+  @@map("branches")
+}

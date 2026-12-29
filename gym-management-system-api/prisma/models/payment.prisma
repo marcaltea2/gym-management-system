@@ -1,0 +1,30 @@
+model Payment {
+  id                    String @id @default(uuid()) @db.Uuid
+  tenantId              String @db.Uuid
+  branchId              String @db.Uuid
+  memberId              String @db.Uuid
+  invoiceId             String? @db.Uuid
+  referenceNumber       String?
+  externalTransactionId String?
+  amount                Decimal @db.Decimal(12, 2)
+  currency              String @default("PHP")
+  paymentMethod         PaymentMethod
+  status                PaymentStatus @default(PENDING)
+  paidAt                DateTime?
+  description           String?
+  notes                 String?
+  receivedById          String? @db.Uuid // Optional User ID; no FK to preserve cashier attribution if account removed
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  tenant                Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  branch                Branch @relation(fields: [tenantId, branchId], references: [tenantId, id])
+  member                Member @relation(fields: [tenantId, memberId], references: [tenantId, id])
+  invoice               Invoice? @relation(fields: [tenantId, invoiceId], references: [tenantId, id])
+  refunds               Refund[]
+  @@unique([tenantId, id])
+  @@unique([tenantId, referenceNumber])
+  @@index([tenantId, branchId, paidAt])
+  @@index([tenantId, memberId, status])
+  @@index([tenantId, externalTransactionId])
+  @@map("payments")
+}

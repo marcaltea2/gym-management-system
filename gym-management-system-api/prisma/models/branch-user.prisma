@@ -1,0 +1,12 @@
+model BranchUser {
+  id        String @id @default(uuid()) @db.Uuid
+  tenantId  String @db.Uuid
+  branchId  String @db.Uuid
+  userId    String @db.Uuid
+  createdAt DateTime @default(now())
+  branch    Branch @relation(fields: [tenantId, branchId], references: [tenantId, id], onDelete: Cascade)
+  tenantUser TenantUser @relation(fields: [tenantId, userId], references: [tenantId, userId], onDelete: Cascade)
+  @@unique([branchId, userId])
+  @@index([tenantId, userId])
+  @@map("branch_users")
+}

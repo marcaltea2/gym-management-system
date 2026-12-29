@@ -84,9 +84,40 @@ export const PaymentStatus = {
 export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
 
 
+export const InvoiceStatus = {
+  DRAFT: 'DRAFT',
+  ISSUED: 'ISSUED',
+  PARTIALLY_PAID: 'PARTIALLY_PAID',
+  PAID: 'PAID',
+  VOID: 'VOID',
+  OVERDUE: 'OVERDUE'
+} as const
+
+export type InvoiceStatus = (typeof InvoiceStatus)[keyof typeof InvoiceStatus]
+
+
+export const InvoiceType = {
+  MEMBERSHIP: 'MEMBERSHIP',
+  LOCKER: 'LOCKER',
+  REGISTRATION: 'REGISTRATION',
+  OTHER: 'OTHER'
+} as const
+
+export type InvoiceType = (typeof InvoiceType)[keyof typeof InvoiceType]
+
+
+export const RefundStatus = {
+  PENDING: 'PENDING',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type RefundStatus = (typeof RefundStatus)[keyof typeof RefundStatus]
+
+
 export const LockerStatus = {
   AVAILABLE: 'AVAILABLE',
-  OCCUPIED: 'OCCUPIED',
   MAINTENANCE: 'MAINTENANCE',
   INACTIVE: 'INACTIVE'
 } as const
@@ -101,3 +132,53 @@ export const LockerAssignmentStatus = {
 } as const
 
 export type LockerAssignmentStatus = (typeof LockerAssignmentStatus)[keyof typeof LockerAssignmentStatus]
+
+
+export const SaaSBillingInterval = {
+  MONTH: 'MONTH',
+  YEAR: 'YEAR'
+} as const
+
+export type SaaSBillingInterval = (typeof SaaSBillingInterval)[keyof typeof SaaSBillingInterval]
+
+
+export const SaaSSubscriptionStatus = {
+  TRIALING: 'TRIALING',
+  ACTIVE: 'ACTIVE',
+  PAST_DUE: 'PAST_DUE',
+  CANCELLED: 'CANCELLED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type SaaSSubscriptionStatus = (typeof SaaSSubscriptionStatus)[keyof typeof SaaSSubscriptionStatus]
+
+
+export const SaaSPaymentStatus = {
+  PENDING: 'PENDING',
+  PAID: 'PAID',
+  FAILED: 'FAILED',
+  REFUNDED: 'REFUNDED'
+} as const
+
+export type SaaSPaymentStatus = (typeof SaaSPaymentStatus)[keyof typeof SaaSPaymentStatus]
+
+
+export const AuditAction = {
+  CREATE: 'CREATE',
+  UPDATE: 'UPDATE',
+  DELETE: 'DELETE',
+  LOGIN: 'LOGIN',
+  LOGOUT: 'LOGOUT',
+  STATUS_CHANGE: 'STATUS_CHANGE'
+} as const
+
+export type AuditAction = (typeof AuditAction)[keyof typeof AuditAction]
+
+
+export const PlatformRole = {
+  USER: 'USER',
+  SUPER_ADMIN: 'SUPER_ADMIN',
+  SUPPORT_ADMIN: 'SUPPORT_ADMIN'
+} as const
+
+export type PlatformRole = (typeof PlatformRole)[keyof typeof PlatformRole]

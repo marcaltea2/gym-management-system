@@ -253,10 +253,10 @@ export type LockerAssignmentWhereInput = {
   AND?: Prisma.LockerAssignmentWhereInput | Prisma.LockerAssignmentWhereInput[]
   OR?: Prisma.LockerAssignmentWhereInput[]
   NOT?: Prisma.LockerAssignmentWhereInput | Prisma.LockerAssignmentWhereInput[]
-  id?: Prisma.StringFilter<"LockerAssignment"> | string
-  tenantId?: Prisma.StringFilter<"LockerAssignment"> | string
-  lockerId?: Prisma.StringFilter<"LockerAssignment"> | string
-  memberId?: Prisma.StringFilter<"LockerAssignment"> | string
+  id?: Prisma.UuidFilter<"LockerAssignment"> | string
+  tenantId?: Prisma.UuidFilter<"LockerAssignment"> | string
+  lockerId?: Prisma.UuidFilter<"LockerAssignment"> | string
+  memberId?: Prisma.UuidFilter<"LockerAssignment"> | string
   startDate?: Prisma.DateTimeFilter<"LockerAssignment"> | Date | string
   endDate?: Prisma.DateTimeNullableFilter<"LockerAssignment"> | Date | string | null
   price?: Prisma.DecimalNullableFilter<"LockerAssignment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -289,9 +289,9 @@ export type LockerAssignmentWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.LockerAssignmentWhereInput | Prisma.LockerAssignmentWhereInput[]
   OR?: Prisma.LockerAssignmentWhereInput[]
   NOT?: Prisma.LockerAssignmentWhereInput | Prisma.LockerAssignmentWhereInput[]
-  tenantId?: Prisma.StringFilter<"LockerAssignment"> | string
-  lockerId?: Prisma.StringFilter<"LockerAssignment"> | string
-  memberId?: Prisma.StringFilter<"LockerAssignment"> | string
+  tenantId?: Prisma.UuidFilter<"LockerAssignment"> | string
+  lockerId?: Prisma.UuidFilter<"LockerAssignment"> | string
+  memberId?: Prisma.UuidFilter<"LockerAssignment"> | string
   startDate?: Prisma.DateTimeFilter<"LockerAssignment"> | Date | string
   endDate?: Prisma.DateTimeNullableFilter<"LockerAssignment"> | Date | string | null
   price?: Prisma.DecimalNullableFilter<"LockerAssignment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -326,10 +326,10 @@ export type LockerAssignmentScalarWhereWithAggregatesInput = {
   AND?: Prisma.LockerAssignmentScalarWhereWithAggregatesInput | Prisma.LockerAssignmentScalarWhereWithAggregatesInput[]
   OR?: Prisma.LockerAssignmentScalarWhereWithAggregatesInput[]
   NOT?: Prisma.LockerAssignmentScalarWhereWithAggregatesInput | Prisma.LockerAssignmentScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"LockerAssignment"> | string
-  tenantId?: Prisma.StringWithAggregatesFilter<"LockerAssignment"> | string
-  lockerId?: Prisma.StringWithAggregatesFilter<"LockerAssignment"> | string
-  memberId?: Prisma.StringWithAggregatesFilter<"LockerAssignment"> | string
+  id?: Prisma.UuidWithAggregatesFilter<"LockerAssignment"> | string
+  tenantId?: Prisma.UuidWithAggregatesFilter<"LockerAssignment"> | string
+  lockerId?: Prisma.UuidWithAggregatesFilter<"LockerAssignment"> | string
+  memberId?: Prisma.UuidWithAggregatesFilter<"LockerAssignment"> | string
   startDate?: Prisma.DateTimeWithAggregatesFilter<"LockerAssignment"> | Date | string
   endDate?: Prisma.DateTimeNullableWithAggregatesFilter<"LockerAssignment"> | Date | string | null
   price?: Prisma.DecimalNullableWithAggregatesFilter<"LockerAssignment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -341,7 +341,6 @@ export type LockerAssignmentScalarWhereWithAggregatesInput = {
 
 export type LockerAssignmentCreateInput = {
   id?: string
-  tenantId: string
   startDate?: Date | string
   endDate?: Date | string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -369,7 +368,6 @@ export type LockerAssignmentUncheckedCreateInput = {
 
 export type LockerAssignmentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -411,7 +409,6 @@ export type LockerAssignmentCreateManyInput = {
 
 export type LockerAssignmentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -593,7 +590,6 @@ export type LockerAssignmentUncheckedUpdateManyWithoutMemberNestedInput = {
 
 export type LockerAssignmentCreateWithoutLockerInput = {
   id?: string
-  tenantId: string
   startDate?: Date | string
   endDate?: Date | string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -606,7 +602,6 @@ export type LockerAssignmentCreateWithoutLockerInput = {
 
 export type LockerAssignmentUncheckedCreateWithoutLockerInput = {
   id?: string
-  tenantId: string
   memberId: string
   startDate?: Date | string
   endDate?: Date | string | null
@@ -647,10 +642,10 @@ export type LockerAssignmentScalarWhereInput = {
   AND?: Prisma.LockerAssignmentScalarWhereInput | Prisma.LockerAssignmentScalarWhereInput[]
   OR?: Prisma.LockerAssignmentScalarWhereInput[]
   NOT?: Prisma.LockerAssignmentScalarWhereInput | Prisma.LockerAssignmentScalarWhereInput[]
-  id?: Prisma.StringFilter<"LockerAssignment"> | string
-  tenantId?: Prisma.StringFilter<"LockerAssignment"> | string
-  lockerId?: Prisma.StringFilter<"LockerAssignment"> | string
-  memberId?: Prisma.StringFilter<"LockerAssignment"> | string
+  id?: Prisma.UuidFilter<"LockerAssignment"> | string
+  tenantId?: Prisma.UuidFilter<"LockerAssignment"> | string
+  lockerId?: Prisma.UuidFilter<"LockerAssignment"> | string
+  memberId?: Prisma.UuidFilter<"LockerAssignment"> | string
   startDate?: Prisma.DateTimeFilter<"LockerAssignment"> | Date | string
   endDate?: Prisma.DateTimeNullableFilter<"LockerAssignment"> | Date | string | null
   price?: Prisma.DecimalNullableFilter<"LockerAssignment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -662,7 +657,6 @@ export type LockerAssignmentScalarWhereInput = {
 
 export type LockerAssignmentCreateWithoutMemberInput = {
   id?: string
-  tenantId: string
   startDate?: Date | string
   endDate?: Date | string | null
   price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -675,7 +669,6 @@ export type LockerAssignmentCreateWithoutMemberInput = {
 
 export type LockerAssignmentUncheckedCreateWithoutMemberInput = {
   id?: string
-  tenantId: string
   lockerId: string
   startDate?: Date | string
   endDate?: Date | string | null
@@ -714,7 +707,6 @@ export type LockerAssignmentUpdateManyWithWhereWithoutMemberInput = {
 
 export type LockerAssignmentCreateManyLockerInput = {
   id?: string
-  tenantId: string
   memberId: string
   startDate?: Date | string
   endDate?: Date | string | null
@@ -727,7 +719,6 @@ export type LockerAssignmentCreateManyLockerInput = {
 
 export type LockerAssignmentUpdateWithoutLockerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -740,7 +731,6 @@ export type LockerAssignmentUpdateWithoutLockerInput = {
 
 export type LockerAssignmentUncheckedUpdateWithoutLockerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   memberId?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -753,7 +743,6 @@ export type LockerAssignmentUncheckedUpdateWithoutLockerInput = {
 
 export type LockerAssignmentUncheckedUpdateManyWithoutLockerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   memberId?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -766,7 +755,6 @@ export type LockerAssignmentUncheckedUpdateManyWithoutLockerInput = {
 
 export type LockerAssignmentCreateManyMemberInput = {
   id?: string
-  tenantId: string
   lockerId: string
   startDate?: Date | string
   endDate?: Date | string | null
@@ -779,7 +767,6 @@ export type LockerAssignmentCreateManyMemberInput = {
 
 export type LockerAssignmentUpdateWithoutMemberInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -792,7 +779,6 @@ export type LockerAssignmentUpdateWithoutMemberInput = {
 
 export type LockerAssignmentUncheckedUpdateWithoutMemberInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   lockerId?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -805,7 +791,6 @@ export type LockerAssignmentUncheckedUpdateWithoutMemberInput = {
 
 export type LockerAssignmentUncheckedUpdateManyWithoutMemberInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   lockerId?: Prisma.StringFieldUpdateOperationsInput | string
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null

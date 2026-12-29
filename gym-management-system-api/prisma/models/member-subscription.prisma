@@ -1,22 +1,23 @@
 model MemberSubscription {
-  id          String @id @default(uuid()) @db.Uuid
-  tenantId    String @db.Uuid
-  branchId    String @db.Uuid
-  memberId    String @db.Uuid
-  planId      String @db.Uuid
-  startDate   DateTime @db.Date
-  endDate     DateTime @db.Date
-  price       Decimal @db.Decimal(12, 2) // Snapshot of agreed price
-  status      SubscriptionStatus @default(PENDING)
+  id          String               @id @default(uuid()) @db.Uuid
+  tenantId    String               @db.Uuid
+  branchId    String               @db.Uuid
+  memberId    String               @db.Uuid
+  planId      String               @db.Uuid
+  startDate   DateTime             @db.Date
+  endDate     DateTime             @db.Date
+  price       Decimal              @db.Decimal(12, 2) // Snapshot of agreed price
+  status      SubscriptionStatus   @default(PENDING)
   cancelledAt DateTime?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  tenant      Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  branch      Branch @relation(fields: [tenantId, branchId], references: [tenantId, id])
-  member      Member @relation(fields: [tenantId, memberId], references: [tenantId, id])
-  plan        MembershipPlan @relation(fields: [tenantId, planId], references: [tenantId, id])
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+  tenant      Tenant               @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  branch      Branch               @relation(fields: [tenantId, branchId], references: [tenantId, id])
+  member      Member               @relation(fields: [tenantId, memberId], references: [tenantId, id])
+  plan        MembershipPlan       @relation(fields: [tenantId, planId], references: [tenantId, id])
   freezes     SubscriptionFreeze[]
   invoices    Invoice[]
+
   @@unique([tenantId, id])
   @@index([tenantId, memberId, startDate])
   @@index([tenantId, branchId, status])

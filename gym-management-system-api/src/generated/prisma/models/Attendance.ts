@@ -205,10 +205,10 @@ export type AttendanceWhereInput = {
   AND?: Prisma.AttendanceWhereInput | Prisma.AttendanceWhereInput[]
   OR?: Prisma.AttendanceWhereInput[]
   NOT?: Prisma.AttendanceWhereInput | Prisma.AttendanceWhereInput[]
-  id?: Prisma.StringFilter<"Attendance"> | string
-  tenantId?: Prisma.StringFilter<"Attendance"> | string
-  branchId?: Prisma.StringFilter<"Attendance"> | string
-  memberId?: Prisma.StringFilter<"Attendance"> | string
+  id?: Prisma.UuidFilter<"Attendance"> | string
+  tenantId?: Prisma.UuidFilter<"Attendance"> | string
+  branchId?: Prisma.UuidFilter<"Attendance"> | string
+  memberId?: Prisma.UuidFilter<"Attendance"> | string
   checkInAt?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   checkOutAt?: Prisma.DateTimeNullableFilter<"Attendance"> | Date | string | null
   notes?: Prisma.StringNullableFilter<"Attendance"> | string | null
@@ -239,9 +239,9 @@ export type AttendanceWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.AttendanceWhereInput | Prisma.AttendanceWhereInput[]
   OR?: Prisma.AttendanceWhereInput[]
   NOT?: Prisma.AttendanceWhereInput | Prisma.AttendanceWhereInput[]
-  tenantId?: Prisma.StringFilter<"Attendance"> | string
-  branchId?: Prisma.StringFilter<"Attendance"> | string
-  memberId?: Prisma.StringFilter<"Attendance"> | string
+  tenantId?: Prisma.UuidFilter<"Attendance"> | string
+  branchId?: Prisma.UuidFilter<"Attendance"> | string
+  memberId?: Prisma.UuidFilter<"Attendance"> | string
   checkInAt?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   checkOutAt?: Prisma.DateTimeNullableFilter<"Attendance"> | Date | string | null
   notes?: Prisma.StringNullableFilter<"Attendance"> | string | null
@@ -271,10 +271,10 @@ export type AttendanceScalarWhereWithAggregatesInput = {
   AND?: Prisma.AttendanceScalarWhereWithAggregatesInput | Prisma.AttendanceScalarWhereWithAggregatesInput[]
   OR?: Prisma.AttendanceScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AttendanceScalarWhereWithAggregatesInput | Prisma.AttendanceScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"Attendance"> | string
-  tenantId?: Prisma.StringWithAggregatesFilter<"Attendance"> | string
-  branchId?: Prisma.StringWithAggregatesFilter<"Attendance"> | string
-  memberId?: Prisma.StringWithAggregatesFilter<"Attendance"> | string
+  id?: Prisma.UuidWithAggregatesFilter<"Attendance"> | string
+  tenantId?: Prisma.UuidWithAggregatesFilter<"Attendance"> | string
+  branchId?: Prisma.UuidWithAggregatesFilter<"Attendance"> | string
+  memberId?: Prisma.UuidWithAggregatesFilter<"Attendance"> | string
   checkInAt?: Prisma.DateTimeWithAggregatesFilter<"Attendance"> | Date | string
   checkOutAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Attendance"> | Date | string | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"Attendance"> | string | null
@@ -564,7 +564,6 @@ export type AttendanceCreateWithoutBranchInput = {
 
 export type AttendanceUncheckedCreateWithoutBranchInput = {
   id?: string
-  tenantId: string
   memberId: string
   checkInAt?: Date | string
   checkOutAt?: Date | string | null
@@ -603,10 +602,10 @@ export type AttendanceScalarWhereInput = {
   AND?: Prisma.AttendanceScalarWhereInput | Prisma.AttendanceScalarWhereInput[]
   OR?: Prisma.AttendanceScalarWhereInput[]
   NOT?: Prisma.AttendanceScalarWhereInput | Prisma.AttendanceScalarWhereInput[]
-  id?: Prisma.StringFilter<"Attendance"> | string
-  tenantId?: Prisma.StringFilter<"Attendance"> | string
-  branchId?: Prisma.StringFilter<"Attendance"> | string
-  memberId?: Prisma.StringFilter<"Attendance"> | string
+  id?: Prisma.UuidFilter<"Attendance"> | string
+  tenantId?: Prisma.UuidFilter<"Attendance"> | string
+  branchId?: Prisma.UuidFilter<"Attendance"> | string
+  memberId?: Prisma.UuidFilter<"Attendance"> | string
   checkInAt?: Prisma.DateTimeFilter<"Attendance"> | Date | string
   checkOutAt?: Prisma.DateTimeNullableFilter<"Attendance"> | Date | string | null
   notes?: Prisma.StringNullableFilter<"Attendance"> | string | null
@@ -627,7 +626,6 @@ export type AttendanceCreateWithoutMemberInput = {
 
 export type AttendanceUncheckedCreateWithoutMemberInput = {
   id?: string
-  tenantId: string
   branchId: string
   checkInAt?: Date | string
   checkOutAt?: Date | string | null
@@ -712,7 +710,6 @@ export type AttendanceUpdateManyWithWhereWithoutTenantInput = {
 
 export type AttendanceCreateManyBranchInput = {
   id?: string
-  tenantId: string
   memberId: string
   checkInAt?: Date | string
   checkOutAt?: Date | string | null
@@ -734,7 +731,6 @@ export type AttendanceUpdateWithoutBranchInput = {
 
 export type AttendanceUncheckedUpdateWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   memberId?: Prisma.StringFieldUpdateOperationsInput | string
   checkInAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -745,7 +741,6 @@ export type AttendanceUncheckedUpdateWithoutBranchInput = {
 
 export type AttendanceUncheckedUpdateManyWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   memberId?: Prisma.StringFieldUpdateOperationsInput | string
   checkInAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -756,7 +751,6 @@ export type AttendanceUncheckedUpdateManyWithoutBranchInput = {
 
 export type AttendanceCreateManyMemberInput = {
   id?: string
-  tenantId: string
   branchId: string
   checkInAt?: Date | string
   checkOutAt?: Date | string | null
@@ -778,7 +772,6 @@ export type AttendanceUpdateWithoutMemberInput = {
 
 export type AttendanceUncheckedUpdateWithoutMemberInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   checkInAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -789,7 +782,6 @@ export type AttendanceUncheckedUpdateWithoutMemberInput = {
 
 export type AttendanceUncheckedUpdateManyWithoutMemberInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   branchId?: Prisma.StringFieldUpdateOperationsInput | string
   checkInAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   checkOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null

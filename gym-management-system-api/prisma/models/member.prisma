@@ -1,14 +1,14 @@
 model Member {
-  id                    String @id @default(uuid()) @db.Uuid
-  tenantId              String @db.Uuid
-  branchId              String @db.Uuid
+  id                    String               @id @default(uuid()) @db.Uuid
+  tenantId              String               @db.Uuid
+  branchId              String               @db.Uuid
   memberNumber          String
   firstName             String
   middleName            String?
   lastName              String
   email                 String?
   phone                 String?
-  dateOfBirth           DateTime? @db.Date
+  dateOfBirth           DateTime?            @db.Date
   gender                String?
   address               String?
   city                  String?
@@ -16,17 +16,18 @@ model Member {
   emergencyContactName  String?
   emergencyContactPhone String?
   profileImageUrl       String?
-  status                MemberStatus @default(ACTIVE)
-  joinedAt              DateTime @default(now())
-  createdAt             DateTime @default(now())
-  updatedAt             DateTime @updatedAt
-  tenant                Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  branch                Branch @relation(fields: [tenantId, branchId], references: [tenantId, id])
+  status                MemberStatus         @default(ACTIVE)
+  joinedAt              DateTime             @default(now())
+  createdAt             DateTime             @default(now())
+  updatedAt             DateTime             @updatedAt
+  tenant                Tenant               @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  branch                Branch               @relation(fields: [tenantId, branchId], references: [tenantId, id])
   subscriptions         MemberSubscription[]
   invoices              Invoice[]
   payments              Payment[]
   attendances           Attendance[]
   lockerAssignments     LockerAssignment[]
+
   @@unique([tenantId, id])
   @@unique([tenantId, memberNumber])
   @@index([tenantId, branchId])

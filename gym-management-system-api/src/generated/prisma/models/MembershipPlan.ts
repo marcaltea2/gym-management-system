@@ -257,9 +257,9 @@ export type MembershipPlanWhereInput = {
   AND?: Prisma.MembershipPlanWhereInput | Prisma.MembershipPlanWhereInput[]
   OR?: Prisma.MembershipPlanWhereInput[]
   NOT?: Prisma.MembershipPlanWhereInput | Prisma.MembershipPlanWhereInput[]
-  id?: Prisma.StringFilter<"MembershipPlan"> | string
-  tenantId?: Prisma.StringFilter<"MembershipPlan"> | string
-  branchId?: Prisma.StringNullableFilter<"MembershipPlan"> | string | null
+  id?: Prisma.UuidFilter<"MembershipPlan"> | string
+  tenantId?: Prisma.UuidFilter<"MembershipPlan"> | string
+  branchId?: Prisma.UuidNullableFilter<"MembershipPlan"> | string | null
   name?: Prisma.StringFilter<"MembershipPlan"> | string
   description?: Prisma.StringNullableFilter<"MembershipPlan"> | string | null
   price?: Prisma.DecimalFilter<"MembershipPlan"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -292,11 +292,12 @@ export type MembershipPlanOrderByWithRelationInput = {
 
 export type MembershipPlanWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  tenantId_id?: Prisma.MembershipPlanTenantIdIdCompoundUniqueInput
   AND?: Prisma.MembershipPlanWhereInput | Prisma.MembershipPlanWhereInput[]
   OR?: Prisma.MembershipPlanWhereInput[]
   NOT?: Prisma.MembershipPlanWhereInput | Prisma.MembershipPlanWhereInput[]
-  tenantId?: Prisma.StringFilter<"MembershipPlan"> | string
-  branchId?: Prisma.StringNullableFilter<"MembershipPlan"> | string | null
+  tenantId?: Prisma.UuidFilter<"MembershipPlan"> | string
+  branchId?: Prisma.UuidNullableFilter<"MembershipPlan"> | string | null
   name?: Prisma.StringFilter<"MembershipPlan"> | string
   description?: Prisma.StringNullableFilter<"MembershipPlan"> | string | null
   price?: Prisma.DecimalFilter<"MembershipPlan"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -308,7 +309,7 @@ export type MembershipPlanWhereUniqueInput = Prisma.AtLeast<{
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   branch?: Prisma.XOR<Prisma.BranchNullableScalarRelationFilter, Prisma.BranchWhereInput> | null
   subscriptions?: Prisma.MemberSubscriptionListRelationFilter
-}, "id">
+}, "id" | "tenantId_id">
 
 export type MembershipPlanOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -333,9 +334,9 @@ export type MembershipPlanScalarWhereWithAggregatesInput = {
   AND?: Prisma.MembershipPlanScalarWhereWithAggregatesInput | Prisma.MembershipPlanScalarWhereWithAggregatesInput[]
   OR?: Prisma.MembershipPlanScalarWhereWithAggregatesInput[]
   NOT?: Prisma.MembershipPlanScalarWhereWithAggregatesInput | Prisma.MembershipPlanScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"MembershipPlan"> | string
-  tenantId?: Prisma.StringWithAggregatesFilter<"MembershipPlan"> | string
-  branchId?: Prisma.StringNullableWithAggregatesFilter<"MembershipPlan"> | string | null
+  id?: Prisma.UuidWithAggregatesFilter<"MembershipPlan"> | string
+  tenantId?: Prisma.UuidWithAggregatesFilter<"MembershipPlan"> | string
+  branchId?: Prisma.UuidNullableWithAggregatesFilter<"MembershipPlan"> | string | null
   name?: Prisma.StringWithAggregatesFilter<"MembershipPlan"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"MembershipPlan"> | string | null
   price?: Prisma.DecimalWithAggregatesFilter<"MembershipPlan"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -357,7 +358,7 @@ export type MembershipPlanCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutMembershipPlansInput
-  branch?: Prisma.BranchCreateNestedOneWithoutMembershipPlansInput
+  branch?: Prisma.BranchCreateNestedOneWithoutPlansInput
   subscriptions?: Prisma.MemberSubscriptionCreateNestedManyWithoutPlanInput
 }
 
@@ -387,7 +388,7 @@ export type MembershipPlanUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipPlansNestedInput
-  branch?: Prisma.BranchUpdateOneWithoutMembershipPlansNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutPlansNestedInput
   subscriptions?: Prisma.MemberSubscriptionUpdateManyWithoutPlanNestedInput
 }
 
@@ -459,6 +460,11 @@ export type MembershipPlanOrderByRelationAggregateInput = {
 export type MembershipPlanScalarRelationFilter = {
   is?: Prisma.MembershipPlanWhereInput
   isNot?: Prisma.MembershipPlanWhereInput
+}
+
+export type MembershipPlanTenantIdIdCompoundUniqueInput = {
+  tenantId: string
+  id: string
 }
 
 export type MembershipPlanCountOrderByAggregateInput = {
@@ -639,7 +645,6 @@ export type MembershipPlanCreateWithoutBranchInput = {
 
 export type MembershipPlanUncheckedCreateWithoutBranchInput = {
   id?: string
-  tenantId: string
   name: string
   description?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -681,9 +686,9 @@ export type MembershipPlanScalarWhereInput = {
   AND?: Prisma.MembershipPlanScalarWhereInput | Prisma.MembershipPlanScalarWhereInput[]
   OR?: Prisma.MembershipPlanScalarWhereInput[]
   NOT?: Prisma.MembershipPlanScalarWhereInput | Prisma.MembershipPlanScalarWhereInput[]
-  id?: Prisma.StringFilter<"MembershipPlan"> | string
-  tenantId?: Prisma.StringFilter<"MembershipPlan"> | string
-  branchId?: Prisma.StringNullableFilter<"MembershipPlan"> | string | null
+  id?: Prisma.UuidFilter<"MembershipPlan"> | string
+  tenantId?: Prisma.UuidFilter<"MembershipPlan"> | string
+  branchId?: Prisma.UuidNullableFilter<"MembershipPlan"> | string | null
   name?: Prisma.StringFilter<"MembershipPlan"> | string
   description?: Prisma.StringNullableFilter<"MembershipPlan"> | string | null
   price?: Prisma.DecimalFilter<"MembershipPlan"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -705,7 +710,7 @@ export type MembershipPlanCreateWithoutSubscriptionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutMembershipPlansInput
-  branch?: Prisma.BranchCreateNestedOneWithoutMembershipPlansInput
+  branch?: Prisma.BranchCreateNestedOneWithoutPlansInput
 }
 
 export type MembershipPlanUncheckedCreateWithoutSubscriptionsInput = {
@@ -749,7 +754,7 @@ export type MembershipPlanUpdateWithoutSubscriptionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembershipPlansNestedInput
-  branch?: Prisma.BranchUpdateOneWithoutMembershipPlansNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutPlansNestedInput
 }
 
 export type MembershipPlanUncheckedUpdateWithoutSubscriptionsInput = {
@@ -776,7 +781,7 @@ export type MembershipPlanCreateWithoutTenantInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  branch?: Prisma.BranchCreateNestedOneWithoutMembershipPlansInput
+  branch?: Prisma.BranchCreateNestedOneWithoutPlansInput
   subscriptions?: Prisma.MemberSubscriptionCreateNestedManyWithoutPlanInput
 }
 
@@ -822,7 +827,6 @@ export type MembershipPlanUpdateManyWithWhereWithoutTenantInput = {
 
 export type MembershipPlanCreateManyBranchInput = {
   id?: string
-  tenantId: string
   name: string
   description?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -849,7 +853,6 @@ export type MembershipPlanUpdateWithoutBranchInput = {
 
 export type MembershipPlanUncheckedUpdateWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -863,7 +866,6 @@ export type MembershipPlanUncheckedUpdateWithoutBranchInput = {
 
 export type MembershipPlanUncheckedUpdateManyWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -897,7 +899,7 @@ export type MembershipPlanUpdateWithoutTenantInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  branch?: Prisma.BranchUpdateOneWithoutMembershipPlansNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutPlansNestedInput
   subscriptions?: Prisma.MemberSubscriptionUpdateManyWithoutPlanNestedInput
 }
 

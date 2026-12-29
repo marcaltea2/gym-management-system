@@ -52,13 +52,21 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Attendance: 'Attendance',
+  AuditLog: 'AuditLog',
+  BranchUser: 'BranchUser',
   Branch: 'Branch',
+  Invoice: 'Invoice',
   LockerAssignment: 'LockerAssignment',
   Locker: 'Locker',
   MemberSubscription: 'MemberSubscription',
   Member: 'Member',
   MembershipPlan: 'MembershipPlan',
   Payment: 'Payment',
+  Refund: 'Refund',
+  SaaSPlan: 'SaaSPlan',
+  SubscriptionFreeze: 'SubscriptionFreeze',
+  TenantBillingPayment: 'TenantBillingPayment',
+  TenantSubscription: 'TenantSubscription',
   TenantUser: 'TenantUser',
   Tenant: 'Tenant',
   User: 'User'
@@ -95,6 +103,32 @@ export const AttendanceScalarFieldEnum = {
 export type AttendanceScalarFieldEnum = (typeof AttendanceScalarFieldEnum)[keyof typeof AttendanceScalarFieldEnum]
 
 
+export const AuditLogScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  userId: 'userId',
+  action: 'action',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  oldValues: 'oldValues',
+  newValues: 'newValues',
+  createdAt: 'createdAt'
+} as const
+
+export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const BranchUserScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  branchId: 'branchId',
+  userId: 'userId',
+  createdAt: 'createdAt'
+} as const
+
+export type BranchUserScalarFieldEnum = (typeof BranchUserScalarFieldEnum)[keyof typeof BranchUserScalarFieldEnum]
+
+
 export const BranchScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -113,6 +147,27 @@ export const BranchScalarFieldEnum = {
 } as const
 
 export type BranchScalarFieldEnum = (typeof BranchScalarFieldEnum)[keyof typeof BranchScalarFieldEnum]
+
+
+export const InvoiceScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  branchId: 'branchId',
+  memberId: 'memberId',
+  subscriptionId: 'subscriptionId',
+  invoiceNumber: 'invoiceNumber',
+  type: 'type',
+  description: 'description',
+  amount: 'amount',
+  currency: 'currency',
+  status: 'status',
+  issuedAt: 'issuedAt',
+  dueAt: 'dueAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InvoiceScalarFieldEnum = (typeof InvoiceScalarFieldEnum)[keyof typeof InvoiceScalarFieldEnum]
 
 
 export const LockerAssignmentScalarFieldEnum = {
@@ -156,7 +211,6 @@ export const MemberSubscriptionScalarFieldEnum = {
   endDate: 'endDate',
   price: 'price',
   status: 'status',
-  frozenAt: 'frozenAt',
   cancelledAt: 'cancelledAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -214,8 +268,9 @@ export const PaymentScalarFieldEnum = {
   tenantId: 'tenantId',
   branchId: 'branchId',
   memberId: 'memberId',
-  subscriptionId: 'subscriptionId',
+  invoiceId: 'invoiceId',
   referenceNumber: 'referenceNumber',
+  externalTransactionId: 'externalTransactionId',
   amount: 'amount',
   currency: 'currency',
   paymentMethod: 'paymentMethod',
@@ -229,6 +284,84 @@ export const PaymentScalarFieldEnum = {
 } as const
 
 export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
+
+
+export const RefundScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  paymentId: 'paymentId',
+  amount: 'amount',
+  reason: 'reason',
+  status: 'status',
+  refundedAt: 'refundedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RefundScalarFieldEnum = (typeof RefundScalarFieldEnum)[keyof typeof RefundScalarFieldEnum]
+
+
+export const SaaSPlanScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  price: 'price',
+  currency: 'currency',
+  billingInterval: 'billingInterval',
+  maxBranches: 'maxBranches',
+  maxMembers: 'maxMembers',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SaaSPlanScalarFieldEnum = (typeof SaaSPlanScalarFieldEnum)[keyof typeof SaaSPlanScalarFieldEnum]
+
+
+export const SubscriptionFreezeScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  subscriptionId: 'subscriptionId',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type SubscriptionFreezeScalarFieldEnum = (typeof SubscriptionFreezeScalarFieldEnum)[keyof typeof SubscriptionFreezeScalarFieldEnum]
+
+
+export const TenantBillingPaymentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  tenantSubscriptionId: 'tenantSubscriptionId',
+  amount: 'amount',
+  currency: 'currency',
+  status: 'status',
+  externalTransactionId: 'externalTransactionId',
+  paidAt: 'paidAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TenantBillingPaymentScalarFieldEnum = (typeof TenantBillingPaymentScalarFieldEnum)[keyof typeof TenantBillingPaymentScalarFieldEnum]
+
+
+export const TenantSubscriptionScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  planId: 'planId',
+  price: 'price',
+  currency: 'currency',
+  status: 'status',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  trialEndsAt: 'trialEndsAt',
+  cancelledAt: 'cancelledAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TenantSubscriptionScalarFieldEnum = (typeof TenantSubscriptionScalarFieldEnum)[keyof typeof TenantSubscriptionScalarFieldEnum]
 
 
 export const TenantUserScalarFieldEnum = {
@@ -266,6 +399,7 @@ export const UserScalarFieldEnum = {
   lastName: 'lastName',
   phone: 'phone',
   status: 'status',
+  platformRole: 'platformRole',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -279,6 +413,14 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -295,4 +437,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

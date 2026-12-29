@@ -47,10 +47,25 @@ export { Prisma }
  */
 export type Attendance = Prisma.AttendanceModel
 /**
+ * Model AuditLog
+ * 
+ */
+export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model BranchUser
+ * 
+ */
+export type BranchUser = Prisma.BranchUserModel
+/**
  * Model Branch
  * 
  */
 export type Branch = Prisma.BranchModel
+/**
+ * Model Invoice
+ * 
+ */
+export type Invoice = Prisma.InvoiceModel
 /**
  * Model LockerAssignment
  * 
@@ -81,6 +96,31 @@ export type MembershipPlan = Prisma.MembershipPlanModel
  * 
  */
 export type Payment = Prisma.PaymentModel
+/**
+ * Model Refund
+ * 
+ */
+export type Refund = Prisma.RefundModel
+/**
+ * Model SaaSPlan
+ * 
+ */
+export type SaaSPlan = Prisma.SaaSPlanModel
+/**
+ * Model SubscriptionFreeze
+ * 
+ */
+export type SubscriptionFreeze = Prisma.SubscriptionFreezeModel
+/**
+ * Model TenantBillingPayment
+ * 
+ */
+export type TenantBillingPayment = Prisma.TenantBillingPaymentModel
+/**
+ * Model TenantSubscription
+ * 
+ */
+export type TenantSubscription = Prisma.TenantSubscriptionModel
 /**
  * Model TenantUser
  * 

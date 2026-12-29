@@ -1,22 +1,23 @@
 model Tenant {
-  id             String @id @default(uuid()) @db.Uuid
-  name           String
-  slug           String @unique
-  email          String?
-  phone          String?
-  status         UserStatus @default(ACTIVE)
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
-  users          TenantUser[]
-  branches       Branch[]
-  members        Member[]
-  membershipPlans MembershipPlan[]
-  subscriptions  MemberSubscription[]
-  invoices       Invoice[]
-  payments       Payment[]
-  attendances    Attendance[]
-  lockers        Locker[]
-  auditLogs      AuditLog[]
+  id                String               @id @default(uuid()) @db.Uuid
+  name              String
+  slug              String               @unique
+  email             String?
+  phone             String?
+  status            UserStatus           @default(ACTIVE)
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+  users             TenantUser[]
+  branches          Branch[]
+  members           Member[]
+  membershipPlans   MembershipPlan[]
+  subscriptions     MemberSubscription[]
+  invoices          Invoice[]
+  payments          Payment[]
+  attendances       Attendance[]
+  lockers           Locker[]
+  auditLogs         AuditLog[]
   saasSubscriptions TenantSubscription[]
+
   @@map("tenants")
 }

@@ -289,9 +289,9 @@ export type MemberWhereInput = {
   AND?: Prisma.MemberWhereInput | Prisma.MemberWhereInput[]
   OR?: Prisma.MemberWhereInput[]
   NOT?: Prisma.MemberWhereInput | Prisma.MemberWhereInput[]
-  id?: Prisma.StringFilter<"Member"> | string
-  tenantId?: Prisma.StringFilter<"Member"> | string
-  branchId?: Prisma.StringFilter<"Member"> | string
+  id?: Prisma.UuidFilter<"Member"> | string
+  tenantId?: Prisma.UuidFilter<"Member"> | string
+  branchId?: Prisma.UuidFilter<"Member"> | string
   memberNumber?: Prisma.StringFilter<"Member"> | string
   firstName?: Prisma.StringFilter<"Member"> | string
   middleName?: Prisma.StringNullableFilter<"Member"> | string | null
@@ -313,6 +313,7 @@ export type MemberWhereInput = {
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   subscriptions?: Prisma.MemberSubscriptionListRelationFilter
+  invoices?: Prisma.InvoiceListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   attendances?: Prisma.AttendanceListRelationFilter
   lockerAssignments?: Prisma.LockerAssignmentListRelationFilter
@@ -343,6 +344,7 @@ export type MemberOrderByWithRelationInput = {
   tenant?: Prisma.TenantOrderByWithRelationInput
   branch?: Prisma.BranchOrderByWithRelationInput
   subscriptions?: Prisma.MemberSubscriptionOrderByRelationAggregateInput
+  invoices?: Prisma.InvoiceOrderByRelationAggregateInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
   attendances?: Prisma.AttendanceOrderByRelationAggregateInput
   lockerAssignments?: Prisma.LockerAssignmentOrderByRelationAggregateInput
@@ -350,12 +352,13 @@ export type MemberOrderByWithRelationInput = {
 
 export type MemberWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  tenantId_id?: Prisma.MemberTenantIdIdCompoundUniqueInput
   tenantId_memberNumber?: Prisma.MemberTenantIdMemberNumberCompoundUniqueInput
   AND?: Prisma.MemberWhereInput | Prisma.MemberWhereInput[]
   OR?: Prisma.MemberWhereInput[]
   NOT?: Prisma.MemberWhereInput | Prisma.MemberWhereInput[]
-  tenantId?: Prisma.StringFilter<"Member"> | string
-  branchId?: Prisma.StringFilter<"Member"> | string
+  tenantId?: Prisma.UuidFilter<"Member"> | string
+  branchId?: Prisma.UuidFilter<"Member"> | string
   memberNumber?: Prisma.StringFilter<"Member"> | string
   firstName?: Prisma.StringFilter<"Member"> | string
   middleName?: Prisma.StringNullableFilter<"Member"> | string | null
@@ -377,10 +380,11 @@ export type MemberWhereUniqueInput = Prisma.AtLeast<{
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   subscriptions?: Prisma.MemberSubscriptionListRelationFilter
+  invoices?: Prisma.InvoiceListRelationFilter
   payments?: Prisma.PaymentListRelationFilter
   attendances?: Prisma.AttendanceListRelationFilter
   lockerAssignments?: Prisma.LockerAssignmentListRelationFilter
-}, "id" | "tenantId_memberNumber">
+}, "id" | "tenantId_id" | "tenantId_memberNumber">
 
 export type MemberOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -413,9 +417,9 @@ export type MemberScalarWhereWithAggregatesInput = {
   AND?: Prisma.MemberScalarWhereWithAggregatesInput | Prisma.MemberScalarWhereWithAggregatesInput[]
   OR?: Prisma.MemberScalarWhereWithAggregatesInput[]
   NOT?: Prisma.MemberScalarWhereWithAggregatesInput | Prisma.MemberScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"Member"> | string
-  tenantId?: Prisma.StringWithAggregatesFilter<"Member"> | string
-  branchId?: Prisma.StringWithAggregatesFilter<"Member"> | string
+  id?: Prisma.UuidWithAggregatesFilter<"Member"> | string
+  tenantId?: Prisma.UuidWithAggregatesFilter<"Member"> | string
+  branchId?: Prisma.UuidWithAggregatesFilter<"Member"> | string
   memberNumber?: Prisma.StringWithAggregatesFilter<"Member"> | string
   firstName?: Prisma.StringWithAggregatesFilter<"Member"> | string
   middleName?: Prisma.StringNullableWithAggregatesFilter<"Member"> | string | null
@@ -459,6 +463,7 @@ export type MemberCreateInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutMembersInput
   branch: Prisma.BranchCreateNestedOneWithoutMembersInput
   subscriptions?: Prisma.MemberSubscriptionCreateNestedManyWithoutMemberInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutMemberInput
   payments?: Prisma.PaymentCreateNestedManyWithoutMemberInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutMemberInput
   lockerAssignments?: Prisma.LockerAssignmentCreateNestedManyWithoutMemberInput
@@ -487,6 +492,7 @@ export type MemberUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   subscriptions?: Prisma.MemberSubscriptionUncheckedCreateNestedManyWithoutMemberInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutMemberInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutMemberInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMemberInput
   lockerAssignments?: Prisma.LockerAssignmentUncheckedCreateNestedManyWithoutMemberInput
@@ -515,6 +521,7 @@ export type MemberUpdateInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembersNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutMembersNestedInput
   subscriptions?: Prisma.MemberSubscriptionUpdateManyWithoutMemberNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutMemberNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutMemberNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutMemberNestedInput
   lockerAssignments?: Prisma.LockerAssignmentUpdateManyWithoutMemberNestedInput
@@ -543,6 +550,7 @@ export type MemberUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subscriptions?: Prisma.MemberSubscriptionUncheckedUpdateManyWithoutMemberNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutMemberNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutMemberNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMemberNestedInput
   lockerAssignments?: Prisma.LockerAssignmentUncheckedUpdateManyWithoutMemberNestedInput
@@ -631,6 +639,11 @@ export type MemberListRelationFilter = {
 
 export type MemberOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type MemberTenantIdIdCompoundUniqueInput = {
+  tenantId: string
+  id: string
 }
 
 export type MemberTenantIdMemberNumberCompoundUniqueInput = {
@@ -766,6 +779,20 @@ export type MemberUncheckedUpdateManyWithoutBranchNestedInput = {
   deleteMany?: Prisma.MemberScalarWhereInput | Prisma.MemberScalarWhereInput[]
 }
 
+export type MemberCreateNestedOneWithoutInvoicesInput = {
+  create?: Prisma.XOR<Prisma.MemberCreateWithoutInvoicesInput, Prisma.MemberUncheckedCreateWithoutInvoicesInput>
+  connectOrCreate?: Prisma.MemberCreateOrConnectWithoutInvoicesInput
+  connect?: Prisma.MemberWhereUniqueInput
+}
+
+export type MemberUpdateOneRequiredWithoutInvoicesNestedInput = {
+  create?: Prisma.XOR<Prisma.MemberCreateWithoutInvoicesInput, Prisma.MemberUncheckedCreateWithoutInvoicesInput>
+  connectOrCreate?: Prisma.MemberCreateOrConnectWithoutInvoicesInput
+  upsert?: Prisma.MemberUpsertWithoutInvoicesInput
+  connect?: Prisma.MemberWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MemberUpdateToOneWithWhereWithoutInvoicesInput, Prisma.MemberUpdateWithoutInvoicesInput>, Prisma.MemberUncheckedUpdateWithoutInvoicesInput>
+}
+
 export type MemberCreateNestedOneWithoutLockerAssignmentsInput = {
   create?: Prisma.XOR<Prisma.MemberCreateWithoutLockerAssignmentsInput, Prisma.MemberUncheckedCreateWithoutLockerAssignmentsInput>
   connectOrCreate?: Prisma.MemberCreateOrConnectWithoutLockerAssignmentsInput
@@ -877,6 +904,7 @@ export type MemberCreateWithoutAttendancesInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutMembersInput
   branch: Prisma.BranchCreateNestedOneWithoutMembersInput
   subscriptions?: Prisma.MemberSubscriptionCreateNestedManyWithoutMemberInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutMemberInput
   payments?: Prisma.PaymentCreateNestedManyWithoutMemberInput
   lockerAssignments?: Prisma.LockerAssignmentCreateNestedManyWithoutMemberInput
 }
@@ -904,6 +932,7 @@ export type MemberUncheckedCreateWithoutAttendancesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   subscriptions?: Prisma.MemberSubscriptionUncheckedCreateNestedManyWithoutMemberInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutMemberInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutMemberInput
   lockerAssignments?: Prisma.LockerAssignmentUncheckedCreateNestedManyWithoutMemberInput
 }
@@ -947,6 +976,7 @@ export type MemberUpdateWithoutAttendancesInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembersNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutMembersNestedInput
   subscriptions?: Prisma.MemberSubscriptionUpdateManyWithoutMemberNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutMemberNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutMemberNestedInput
   lockerAssignments?: Prisma.LockerAssignmentUpdateManyWithoutMemberNestedInput
 }
@@ -974,6 +1004,7 @@ export type MemberUncheckedUpdateWithoutAttendancesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subscriptions?: Prisma.MemberSubscriptionUncheckedUpdateManyWithoutMemberNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutMemberNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutMemberNestedInput
   lockerAssignments?: Prisma.LockerAssignmentUncheckedUpdateManyWithoutMemberNestedInput
 }
@@ -1000,6 +1031,7 @@ export type MemberCreateWithoutBranchInput = {
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutMembersInput
   subscriptions?: Prisma.MemberSubscriptionCreateNestedManyWithoutMemberInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutMemberInput
   payments?: Prisma.PaymentCreateNestedManyWithoutMemberInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutMemberInput
   lockerAssignments?: Prisma.LockerAssignmentCreateNestedManyWithoutMemberInput
@@ -1007,7 +1039,6 @@ export type MemberCreateWithoutBranchInput = {
 
 export type MemberUncheckedCreateWithoutBranchInput = {
   id?: string
-  tenantId: string
   memberNumber: string
   firstName: string
   middleName?: string | null
@@ -1027,6 +1058,7 @@ export type MemberUncheckedCreateWithoutBranchInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   subscriptions?: Prisma.MemberSubscriptionUncheckedCreateNestedManyWithoutMemberInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutMemberInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutMemberInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMemberInput
   lockerAssignments?: Prisma.LockerAssignmentUncheckedCreateNestedManyWithoutMemberInput
@@ -1062,9 +1094,9 @@ export type MemberScalarWhereInput = {
   AND?: Prisma.MemberScalarWhereInput | Prisma.MemberScalarWhereInput[]
   OR?: Prisma.MemberScalarWhereInput[]
   NOT?: Prisma.MemberScalarWhereInput | Prisma.MemberScalarWhereInput[]
-  id?: Prisma.StringFilter<"Member"> | string
-  tenantId?: Prisma.StringFilter<"Member"> | string
-  branchId?: Prisma.StringFilter<"Member"> | string
+  id?: Prisma.UuidFilter<"Member"> | string
+  tenantId?: Prisma.UuidFilter<"Member"> | string
+  branchId?: Prisma.UuidFilter<"Member"> | string
   memberNumber?: Prisma.StringFilter<"Member"> | string
   firstName?: Prisma.StringFilter<"Member"> | string
   middleName?: Prisma.StringNullableFilter<"Member"> | string | null
@@ -1083,6 +1115,134 @@ export type MemberScalarWhereInput = {
   joinedAt?: Prisma.DateTimeFilter<"Member"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Member"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Member"> | Date | string
+}
+
+export type MemberCreateWithoutInvoicesInput = {
+  id?: string
+  memberNumber: string
+  firstName: string
+  middleName?: string | null
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  dateOfBirth?: Date | string | null
+  gender?: string | null
+  address?: string | null
+  city?: string | null
+  province?: string | null
+  emergencyContactName?: string | null
+  emergencyContactPhone?: string | null
+  profileImageUrl?: string | null
+  status?: $Enums.MemberStatus
+  joinedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutMembersInput
+  branch: Prisma.BranchCreateNestedOneWithoutMembersInput
+  subscriptions?: Prisma.MemberSubscriptionCreateNestedManyWithoutMemberInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutMemberInput
+  attendances?: Prisma.AttendanceCreateNestedManyWithoutMemberInput
+  lockerAssignments?: Prisma.LockerAssignmentCreateNestedManyWithoutMemberInput
+}
+
+export type MemberUncheckedCreateWithoutInvoicesInput = {
+  id?: string
+  tenantId: string
+  branchId: string
+  memberNumber: string
+  firstName: string
+  middleName?: string | null
+  lastName: string
+  email?: string | null
+  phone?: string | null
+  dateOfBirth?: Date | string | null
+  gender?: string | null
+  address?: string | null
+  city?: string | null
+  province?: string | null
+  emergencyContactName?: string | null
+  emergencyContactPhone?: string | null
+  profileImageUrl?: string | null
+  status?: $Enums.MemberStatus
+  joinedAt?: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  subscriptions?: Prisma.MemberSubscriptionUncheckedCreateNestedManyWithoutMemberInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutMemberInput
+  attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMemberInput
+  lockerAssignments?: Prisma.LockerAssignmentUncheckedCreateNestedManyWithoutMemberInput
+}
+
+export type MemberCreateOrConnectWithoutInvoicesInput = {
+  where: Prisma.MemberWhereUniqueInput
+  create: Prisma.XOR<Prisma.MemberCreateWithoutInvoicesInput, Prisma.MemberUncheckedCreateWithoutInvoicesInput>
+}
+
+export type MemberUpsertWithoutInvoicesInput = {
+  update: Prisma.XOR<Prisma.MemberUpdateWithoutInvoicesInput, Prisma.MemberUncheckedUpdateWithoutInvoicesInput>
+  create: Prisma.XOR<Prisma.MemberCreateWithoutInvoicesInput, Prisma.MemberUncheckedCreateWithoutInvoicesInput>
+  where?: Prisma.MemberWhereInput
+}
+
+export type MemberUpdateToOneWithWhereWithoutInvoicesInput = {
+  where?: Prisma.MemberWhereInput
+  data: Prisma.XOR<Prisma.MemberUpdateWithoutInvoicesInput, Prisma.MemberUncheckedUpdateWithoutInvoicesInput>
+}
+
+export type MemberUpdateWithoutInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  province?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutMembersNestedInput
+  branch?: Prisma.BranchUpdateOneRequiredWithoutMembersNestedInput
+  subscriptions?: Prisma.MemberSubscriptionUpdateManyWithoutMemberNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutMemberNestedInput
+  attendances?: Prisma.AttendanceUpdateManyWithoutMemberNestedInput
+  lockerAssignments?: Prisma.LockerAssignmentUpdateManyWithoutMemberNestedInput
+}
+
+export type MemberUncheckedUpdateWithoutInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  memberNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  province?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumMemberStatusFieldUpdateOperationsInput | $Enums.MemberStatus
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subscriptions?: Prisma.MemberSubscriptionUncheckedUpdateManyWithoutMemberNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutMemberNestedInput
+  attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMemberNestedInput
+  lockerAssignments?: Prisma.LockerAssignmentUncheckedUpdateManyWithoutMemberNestedInput
 }
 
 export type MemberCreateWithoutLockerAssignmentsInput = {
@@ -1108,6 +1268,7 @@ export type MemberCreateWithoutLockerAssignmentsInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutMembersInput
   branch: Prisma.BranchCreateNestedOneWithoutMembersInput
   subscriptions?: Prisma.MemberSubscriptionCreateNestedManyWithoutMemberInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutMemberInput
   payments?: Prisma.PaymentCreateNestedManyWithoutMemberInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutMemberInput
 }
@@ -1135,6 +1296,7 @@ export type MemberUncheckedCreateWithoutLockerAssignmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   subscriptions?: Prisma.MemberSubscriptionUncheckedCreateNestedManyWithoutMemberInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutMemberInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutMemberInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMemberInput
 }
@@ -1178,6 +1340,7 @@ export type MemberUpdateWithoutLockerAssignmentsInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembersNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutMembersNestedInput
   subscriptions?: Prisma.MemberSubscriptionUpdateManyWithoutMemberNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutMemberNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutMemberNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutMemberNestedInput
 }
@@ -1205,6 +1368,7 @@ export type MemberUncheckedUpdateWithoutLockerAssignmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subscriptions?: Prisma.MemberSubscriptionUncheckedUpdateManyWithoutMemberNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutMemberNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutMemberNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMemberNestedInput
 }
@@ -1231,6 +1395,7 @@ export type MemberCreateWithoutSubscriptionsInput = {
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutMembersInput
   branch: Prisma.BranchCreateNestedOneWithoutMembersInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutMemberInput
   payments?: Prisma.PaymentCreateNestedManyWithoutMemberInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutMemberInput
   lockerAssignments?: Prisma.LockerAssignmentCreateNestedManyWithoutMemberInput
@@ -1258,6 +1423,7 @@ export type MemberUncheckedCreateWithoutSubscriptionsInput = {
   joinedAt?: Date | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutMemberInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutMemberInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMemberInput
   lockerAssignments?: Prisma.LockerAssignmentUncheckedCreateNestedManyWithoutMemberInput
@@ -1301,6 +1467,7 @@ export type MemberUpdateWithoutSubscriptionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembersNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutMembersNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutMemberNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutMemberNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutMemberNestedInput
   lockerAssignments?: Prisma.LockerAssignmentUpdateManyWithoutMemberNestedInput
@@ -1328,6 +1495,7 @@ export type MemberUncheckedUpdateWithoutSubscriptionsInput = {
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutMemberNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutMemberNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMemberNestedInput
   lockerAssignments?: Prisma.LockerAssignmentUncheckedUpdateManyWithoutMemberNestedInput
@@ -1356,6 +1524,7 @@ export type MemberCreateWithoutPaymentsInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutMembersInput
   branch: Prisma.BranchCreateNestedOneWithoutMembersInput
   subscriptions?: Prisma.MemberSubscriptionCreateNestedManyWithoutMemberInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutMemberInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutMemberInput
   lockerAssignments?: Prisma.LockerAssignmentCreateNestedManyWithoutMemberInput
 }
@@ -1383,6 +1552,7 @@ export type MemberUncheckedCreateWithoutPaymentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   subscriptions?: Prisma.MemberSubscriptionUncheckedCreateNestedManyWithoutMemberInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutMemberInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMemberInput
   lockerAssignments?: Prisma.LockerAssignmentUncheckedCreateNestedManyWithoutMemberInput
 }
@@ -1426,6 +1596,7 @@ export type MemberUpdateWithoutPaymentsInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembersNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutMembersNestedInput
   subscriptions?: Prisma.MemberSubscriptionUpdateManyWithoutMemberNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutMemberNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutMemberNestedInput
   lockerAssignments?: Prisma.LockerAssignmentUpdateManyWithoutMemberNestedInput
 }
@@ -1453,6 +1624,7 @@ export type MemberUncheckedUpdateWithoutPaymentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subscriptions?: Prisma.MemberSubscriptionUncheckedUpdateManyWithoutMemberNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutMemberNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMemberNestedInput
   lockerAssignments?: Prisma.LockerAssignmentUncheckedUpdateManyWithoutMemberNestedInput
 }
@@ -1479,6 +1651,7 @@ export type MemberCreateWithoutTenantInput = {
   updatedAt?: Date | string
   branch: Prisma.BranchCreateNestedOneWithoutMembersInput
   subscriptions?: Prisma.MemberSubscriptionCreateNestedManyWithoutMemberInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutMemberInput
   payments?: Prisma.PaymentCreateNestedManyWithoutMemberInput
   attendances?: Prisma.AttendanceCreateNestedManyWithoutMemberInput
   lockerAssignments?: Prisma.LockerAssignmentCreateNestedManyWithoutMemberInput
@@ -1506,6 +1679,7 @@ export type MemberUncheckedCreateWithoutTenantInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   subscriptions?: Prisma.MemberSubscriptionUncheckedCreateNestedManyWithoutMemberInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutMemberInput
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutMemberInput
   attendances?: Prisma.AttendanceUncheckedCreateNestedManyWithoutMemberInput
   lockerAssignments?: Prisma.LockerAssignmentUncheckedCreateNestedManyWithoutMemberInput
@@ -1539,7 +1713,6 @@ export type MemberUpdateManyWithWhereWithoutTenantInput = {
 
 export type MemberCreateManyBranchInput = {
   id?: string
-  tenantId: string
   memberNumber: string
   firstName: string
   middleName?: string | null
@@ -1582,6 +1755,7 @@ export type MemberUpdateWithoutBranchInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutMembersNestedInput
   subscriptions?: Prisma.MemberSubscriptionUpdateManyWithoutMemberNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutMemberNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutMemberNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutMemberNestedInput
   lockerAssignments?: Prisma.LockerAssignmentUpdateManyWithoutMemberNestedInput
@@ -1589,7 +1763,6 @@ export type MemberUpdateWithoutBranchInput = {
 
 export type MemberUncheckedUpdateWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   memberNumber?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1609,6 +1782,7 @@ export type MemberUncheckedUpdateWithoutBranchInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subscriptions?: Prisma.MemberSubscriptionUncheckedUpdateManyWithoutMemberNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutMemberNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutMemberNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMemberNestedInput
   lockerAssignments?: Prisma.LockerAssignmentUncheckedUpdateManyWithoutMemberNestedInput
@@ -1616,7 +1790,6 @@ export type MemberUncheckedUpdateWithoutBranchInput = {
 
 export type MemberUncheckedUpdateManyWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   memberNumber?: Prisma.StringFieldUpdateOperationsInput | string
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   middleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1682,6 +1855,7 @@ export type MemberUpdateWithoutTenantInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BranchUpdateOneRequiredWithoutMembersNestedInput
   subscriptions?: Prisma.MemberSubscriptionUpdateManyWithoutMemberNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutMemberNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutMemberNestedInput
   attendances?: Prisma.AttendanceUpdateManyWithoutMemberNestedInput
   lockerAssignments?: Prisma.LockerAssignmentUpdateManyWithoutMemberNestedInput
@@ -1709,6 +1883,7 @@ export type MemberUncheckedUpdateWithoutTenantInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subscriptions?: Prisma.MemberSubscriptionUncheckedUpdateManyWithoutMemberNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutMemberNestedInput
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutMemberNestedInput
   attendances?: Prisma.AttendanceUncheckedUpdateManyWithoutMemberNestedInput
   lockerAssignments?: Prisma.LockerAssignmentUncheckedUpdateManyWithoutMemberNestedInput
@@ -1744,6 +1919,7 @@ export type MemberUncheckedUpdateManyWithoutTenantInput = {
 
 export type MemberCountOutputType = {
   subscriptions: number
+  invoices: number
   payments: number
   attendances: number
   lockerAssignments: number
@@ -1751,6 +1927,7 @@ export type MemberCountOutputType = {
 
 export type MemberCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   subscriptions?: boolean | MemberCountOutputTypeCountSubscriptionsArgs
+  invoices?: boolean | MemberCountOutputTypeCountInvoicesArgs
   payments?: boolean | MemberCountOutputTypeCountPaymentsArgs
   attendances?: boolean | MemberCountOutputTypeCountAttendancesArgs
   lockerAssignments?: boolean | MemberCountOutputTypeCountLockerAssignmentsArgs
@@ -1771,6 +1948,13 @@ export type MemberCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exten
  */
 export type MemberCountOutputTypeCountSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.MemberSubscriptionWhereInput
+}
+
+/**
+ * MemberCountOutputType without action
+ */
+export type MemberCountOutputTypeCountInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceWhereInput
 }
 
 /**
@@ -1820,6 +2004,7 @@ export type MemberSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   subscriptions?: boolean | Prisma.Member$subscriptionsArgs<ExtArgs>
+  invoices?: boolean | Prisma.Member$invoicesArgs<ExtArgs>
   payments?: boolean | Prisma.Member$paymentsArgs<ExtArgs>
   attendances?: boolean | Prisma.Member$attendancesArgs<ExtArgs>
   lockerAssignments?: boolean | Prisma.Member$lockerAssignmentsArgs<ExtArgs>
@@ -1907,6 +2092,7 @@ export type MemberInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   subscriptions?: boolean | Prisma.Member$subscriptionsArgs<ExtArgs>
+  invoices?: boolean | Prisma.Member$invoicesArgs<ExtArgs>
   payments?: boolean | Prisma.Member$paymentsArgs<ExtArgs>
   attendances?: boolean | Prisma.Member$attendancesArgs<ExtArgs>
   lockerAssignments?: boolean | Prisma.Member$lockerAssignmentsArgs<ExtArgs>
@@ -1927,6 +2113,7 @@ export type $MemberPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     tenant: Prisma.$TenantPayload<ExtArgs>
     branch: Prisma.$BranchPayload<ExtArgs>
     subscriptions: Prisma.$MemberSubscriptionPayload<ExtArgs>[]
+    invoices: Prisma.$InvoicePayload<ExtArgs>[]
     payments: Prisma.$PaymentPayload<ExtArgs>[]
     attendances: Prisma.$AttendancePayload<ExtArgs>[]
     lockerAssignments: Prisma.$LockerAssignmentPayload<ExtArgs>[]
@@ -2350,6 +2537,7 @@ export interface Prisma__MemberClient<T, Null = never, ExtArgs extends runtime.T
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   branch<T extends Prisma.BranchDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchDefaultArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   subscriptions<T extends Prisma.Member$subscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Member$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MemberSubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoices<T extends Prisma.Member$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Member$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.Member$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Member$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attendances<T extends Prisma.Member$attendancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Member$attendancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   lockerAssignments<T extends Prisma.Member$lockerAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Member$lockerAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LockerAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2825,6 +3013,30 @@ export type Member$subscriptionsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.MemberSubscriptionScalarFieldEnum | Prisma.MemberSubscriptionScalarFieldEnum[]
+}
+
+/**
+ * Member.invoices
+ */
+export type Member$invoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Invoice
+   */
+  select?: Prisma.InvoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Invoice
+   */
+  omit?: Prisma.InvoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceInclude<ExtArgs> | null
+  where?: Prisma.InvoiceWhereInput
+  orderBy?: Prisma.InvoiceOrderByWithRelationInput | Prisma.InvoiceOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceScalarFieldEnum | Prisma.InvoiceScalarFieldEnum[]
 }
 
 /**

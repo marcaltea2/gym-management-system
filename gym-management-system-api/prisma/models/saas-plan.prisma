@@ -1,14 +1,15 @@
 model SaaSPlan {
-  id              String @id @default(uuid()) @db.Uuid
-  name            String @unique
-  price           Decimal @db.Decimal(12, 2)
-  currency        String @default("PHP")
+  id              String               @id @default(uuid()) @db.Uuid
+  name            String               @unique
+  price           Decimal              @db.Decimal(12, 2)
+  currency        String               @default("PHP")
   billingInterval SaaSBillingInterval
   maxBranches     Int
   maxMembers      Int
-  isActive        Boolean @default(true)
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  isActive        Boolean              @default(true)
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
   subscriptions   TenantSubscription[]
+
   @@map("saas_plans")
 }

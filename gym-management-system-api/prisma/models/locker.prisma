@@ -1,15 +1,16 @@
 model Locker {
-  id           String @id @default(uuid()) @db.Uuid
-  tenantId     String @db.Uuid
-  branchId     String @db.Uuid
+  id           String             @id @default(uuid()) @db.Uuid
+  tenantId     String             @db.Uuid
+  branchId     String             @db.Uuid
   lockerNumber String
   description  String?
-  status       LockerStatus @default(AVAILABLE) // Maintenance/availability; occupancy comes from assignment
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
-  tenant       Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  branch       Branch @relation(fields: [tenantId, branchId], references: [tenantId, id])
+  status       LockerStatus       @default(AVAILABLE) // Maintenance/availability; occupancy comes from assignment
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  tenant       Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  branch       Branch             @relation(fields: [tenantId, branchId], references: [tenantId, id])
   assignments  LockerAssignment[]
+
   @@unique([tenantId, id])
   @@unique([branchId, lockerNumber])
   @@index([tenantId, branchId, status])

@@ -198,9 +198,9 @@ export type LockerWhereInput = {
   AND?: Prisma.LockerWhereInput | Prisma.LockerWhereInput[]
   OR?: Prisma.LockerWhereInput[]
   NOT?: Prisma.LockerWhereInput | Prisma.LockerWhereInput[]
-  id?: Prisma.StringFilter<"Locker"> | string
-  tenantId?: Prisma.StringFilter<"Locker"> | string
-  branchId?: Prisma.StringFilter<"Locker"> | string
+  id?: Prisma.UuidFilter<"Locker"> | string
+  tenantId?: Prisma.UuidFilter<"Locker"> | string
+  branchId?: Prisma.UuidFilter<"Locker"> | string
   lockerNumber?: Prisma.StringFilter<"Locker"> | string
   description?: Prisma.StringNullableFilter<"Locker"> | string | null
   status?: Prisma.EnumLockerStatusFilter<"Locker"> | $Enums.LockerStatus
@@ -227,12 +227,13 @@ export type LockerOrderByWithRelationInput = {
 
 export type LockerWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  tenantId_id?: Prisma.LockerTenantIdIdCompoundUniqueInput
   branchId_lockerNumber?: Prisma.LockerBranchIdLockerNumberCompoundUniqueInput
   AND?: Prisma.LockerWhereInput | Prisma.LockerWhereInput[]
   OR?: Prisma.LockerWhereInput[]
   NOT?: Prisma.LockerWhereInput | Prisma.LockerWhereInput[]
-  tenantId?: Prisma.StringFilter<"Locker"> | string
-  branchId?: Prisma.StringFilter<"Locker"> | string
+  tenantId?: Prisma.UuidFilter<"Locker"> | string
+  branchId?: Prisma.UuidFilter<"Locker"> | string
   lockerNumber?: Prisma.StringFilter<"Locker"> | string
   description?: Prisma.StringNullableFilter<"Locker"> | string | null
   status?: Prisma.EnumLockerStatusFilter<"Locker"> | $Enums.LockerStatus
@@ -241,7 +242,7 @@ export type LockerWhereUniqueInput = Prisma.AtLeast<{
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   assignments?: Prisma.LockerAssignmentListRelationFilter
-}, "id" | "branchId_lockerNumber">
+}, "id" | "tenantId_id" | "branchId_lockerNumber">
 
 export type LockerOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -261,9 +262,9 @@ export type LockerScalarWhereWithAggregatesInput = {
   AND?: Prisma.LockerScalarWhereWithAggregatesInput | Prisma.LockerScalarWhereWithAggregatesInput[]
   OR?: Prisma.LockerScalarWhereWithAggregatesInput[]
   NOT?: Prisma.LockerScalarWhereWithAggregatesInput | Prisma.LockerScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"Locker"> | string
-  tenantId?: Prisma.StringWithAggregatesFilter<"Locker"> | string
-  branchId?: Prisma.StringWithAggregatesFilter<"Locker"> | string
+  id?: Prisma.UuidWithAggregatesFilter<"Locker"> | string
+  tenantId?: Prisma.UuidWithAggregatesFilter<"Locker"> | string
+  branchId?: Prisma.UuidWithAggregatesFilter<"Locker"> | string
   lockerNumber?: Prisma.StringWithAggregatesFilter<"Locker"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Locker"> | string | null
   status?: Prisma.EnumLockerStatusWithAggregatesFilter<"Locker"> | $Enums.LockerStatus
@@ -363,6 +364,11 @@ export type LockerOrderByRelationAggregateInput = {
 export type LockerScalarRelationFilter = {
   is?: Prisma.LockerWhereInput
   isNot?: Prisma.LockerWhereInput
+}
+
+export type LockerTenantIdIdCompoundUniqueInput = {
+  tenantId: string
+  id: string
 }
 
 export type LockerBranchIdLockerNumberCompoundUniqueInput = {
@@ -518,7 +524,6 @@ export type LockerCreateWithoutBranchInput = {
 
 export type LockerUncheckedCreateWithoutBranchInput = {
   id?: string
-  tenantId: string
   lockerNumber: string
   description?: string | null
   status?: $Enums.LockerStatus
@@ -557,9 +562,9 @@ export type LockerScalarWhereInput = {
   AND?: Prisma.LockerScalarWhereInput | Prisma.LockerScalarWhereInput[]
   OR?: Prisma.LockerScalarWhereInput[]
   NOT?: Prisma.LockerScalarWhereInput | Prisma.LockerScalarWhereInput[]
-  id?: Prisma.StringFilter<"Locker"> | string
-  tenantId?: Prisma.StringFilter<"Locker"> | string
-  branchId?: Prisma.StringFilter<"Locker"> | string
+  id?: Prisma.UuidFilter<"Locker"> | string
+  tenantId?: Prisma.UuidFilter<"Locker"> | string
+  branchId?: Prisma.UuidFilter<"Locker"> | string
   lockerNumber?: Prisma.StringFilter<"Locker"> | string
   description?: Prisma.StringNullableFilter<"Locker"> | string | null
   status?: Prisma.EnumLockerStatusFilter<"Locker"> | $Enums.LockerStatus
@@ -677,7 +682,6 @@ export type LockerUpdateManyWithWhereWithoutTenantInput = {
 
 export type LockerCreateManyBranchInput = {
   id?: string
-  tenantId: string
   lockerNumber: string
   description?: string | null
   status?: $Enums.LockerStatus
@@ -698,7 +702,6 @@ export type LockerUpdateWithoutBranchInput = {
 
 export type LockerUncheckedUpdateWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   lockerNumber?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumLockerStatusFieldUpdateOperationsInput | $Enums.LockerStatus
@@ -709,7 +712,6 @@ export type LockerUncheckedUpdateWithoutBranchInput = {
 
 export type LockerUncheckedUpdateManyWithoutBranchInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   lockerNumber?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumLockerStatusFieldUpdateOperationsInput | $Enums.LockerStatus

@@ -115,6 +115,7 @@ enum AuditAction {
   LOGOUT
   STATUS_CHANGE
 }
+
 enum PlatformRole {
   USER
   SUPER_ADMIN

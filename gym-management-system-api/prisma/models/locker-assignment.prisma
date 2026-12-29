@@ -1,17 +1,18 @@
 model LockerAssignment {
-  id        String @id @default(uuid()) @db.Uuid
-  tenantId  String @db.Uuid
-  lockerId  String @db.Uuid
-  memberId  String @db.Uuid
-  startDate DateTime @default(now())
+  id        String                 @id @default(uuid()) @db.Uuid
+  tenantId  String                 @db.Uuid
+  lockerId  String                 @db.Uuid
+  memberId  String                 @db.Uuid
+  startDate DateTime               @default(now())
   endDate   DateTime?
-  price     Decimal? @db.Decimal(12, 2)
+  price     Decimal?               @db.Decimal(12, 2)
   status    LockerAssignmentStatus @default(ACTIVE)
   notes     String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  locker    Locker @relation(fields: [tenantId, lockerId], references: [tenantId, id])
-  member    Member @relation(fields: [tenantId, memberId], references: [tenantId, id])
+  createdAt DateTime               @default(now())
+  updatedAt DateTime               @updatedAt
+  locker    Locker                 @relation(fields: [tenantId, lockerId], references: [tenantId, id])
+  member    Member                 @relation(fields: [tenantId, memberId], references: [tenantId, id])
+
   @@index([tenantId, lockerId, status])
   @@index([tenantId, memberId])
   @@map("locker_assignments")

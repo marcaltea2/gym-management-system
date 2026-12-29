@@ -200,6 +200,7 @@ export type TenantUserWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"TenantUser"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  branchAssignments?: Prisma.BranchUserListRelationFilter
 }
 
 export type TenantUserOrderByWithRelationInput = {
@@ -212,6 +213,7 @@ export type TenantUserOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   tenant?: Prisma.TenantOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
+  branchAssignments?: Prisma.BranchUserOrderByRelationAggregateInput
 }
 
 export type TenantUserWhereUniqueInput = Prisma.AtLeast<{
@@ -228,6 +230,7 @@ export type TenantUserWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"TenantUser"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  branchAssignments?: Prisma.BranchUserListRelationFilter
 }, "id" | "tenantId_userId">
 
 export type TenantUserOrderByWithAggregationInput = {
@@ -264,6 +267,7 @@ export type TenantUserCreateInput = {
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutUsersInput
   user: Prisma.UserCreateNestedOneWithoutTenantsInput
+  branchAssignments?: Prisma.BranchUserCreateNestedManyWithoutTenantUserInput
 }
 
 export type TenantUserUncheckedCreateInput = {
@@ -274,6 +278,7 @@ export type TenantUserUncheckedCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  branchAssignments?: Prisma.BranchUserUncheckedCreateNestedManyWithoutTenantUserInput
 }
 
 export type TenantUserUpdateInput = {
@@ -284,6 +289,7 @@ export type TenantUserUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutUsersNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutTenantsNestedInput
+  branchAssignments?: Prisma.BranchUserUpdateManyWithoutTenantUserNestedInput
 }
 
 export type TenantUserUncheckedUpdateInput = {
@@ -294,6 +300,7 @@ export type TenantUserUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branchAssignments?: Prisma.BranchUserUncheckedUpdateManyWithoutTenantUserNestedInput
 }
 
 export type TenantUserCreateManyInput = {
@@ -322,6 +329,11 @@ export type TenantUserUncheckedUpdateManyInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TenantUserScalarRelationFilter = {
+  is?: Prisma.TenantUserWhereInput
+  isNot?: Prisma.TenantUserWhereInput
 }
 
 export type TenantUserTenantIdUserIdCompoundUniqueInput = {
@@ -367,6 +379,20 @@ export type TenantUserListRelationFilter = {
 
 export type TenantUserOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type TenantUserCreateNestedOneWithoutBranchAssignmentsInput = {
+  create?: Prisma.XOR<Prisma.TenantUserCreateWithoutBranchAssignmentsInput, Prisma.TenantUserUncheckedCreateWithoutBranchAssignmentsInput>
+  connectOrCreate?: Prisma.TenantUserCreateOrConnectWithoutBranchAssignmentsInput
+  connect?: Prisma.TenantUserWhereUniqueInput
+}
+
+export type TenantUserUpdateOneRequiredWithoutBranchAssignmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantUserCreateWithoutBranchAssignmentsInput, Prisma.TenantUserUncheckedCreateWithoutBranchAssignmentsInput>
+  connectOrCreate?: Prisma.TenantUserCreateOrConnectWithoutBranchAssignmentsInput
+  upsert?: Prisma.TenantUserUpsertWithoutBranchAssignmentsInput
+  connect?: Prisma.TenantUserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUserUpdateToOneWithWhereWithoutBranchAssignmentsInput, Prisma.TenantUserUpdateWithoutBranchAssignmentsInput>, Prisma.TenantUserUncheckedUpdateWithoutBranchAssignmentsInput>
 }
 
 export type EnumTenantRoleFieldUpdateOperationsInput = {
@@ -457,6 +483,62 @@ export type TenantUserUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.TenantUserScalarWhereInput | Prisma.TenantUserScalarWhereInput[]
 }
 
+export type TenantUserCreateWithoutBranchAssignmentsInput = {
+  id?: string
+  role: $Enums.TenantRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutUsersInput
+  user: Prisma.UserCreateNestedOneWithoutTenantsInput
+}
+
+export type TenantUserUncheckedCreateWithoutBranchAssignmentsInput = {
+  id?: string
+  tenantId: string
+  userId: string
+  role: $Enums.TenantRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TenantUserCreateOrConnectWithoutBranchAssignmentsInput = {
+  where: Prisma.TenantUserWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantUserCreateWithoutBranchAssignmentsInput, Prisma.TenantUserUncheckedCreateWithoutBranchAssignmentsInput>
+}
+
+export type TenantUserUpsertWithoutBranchAssignmentsInput = {
+  update: Prisma.XOR<Prisma.TenantUserUpdateWithoutBranchAssignmentsInput, Prisma.TenantUserUncheckedUpdateWithoutBranchAssignmentsInput>
+  create: Prisma.XOR<Prisma.TenantUserCreateWithoutBranchAssignmentsInput, Prisma.TenantUserUncheckedCreateWithoutBranchAssignmentsInput>
+  where?: Prisma.TenantUserWhereInput
+}
+
+export type TenantUserUpdateToOneWithWhereWithoutBranchAssignmentsInput = {
+  where?: Prisma.TenantUserWhereInput
+  data: Prisma.XOR<Prisma.TenantUserUpdateWithoutBranchAssignmentsInput, Prisma.TenantUserUncheckedUpdateWithoutBranchAssignmentsInput>
+}
+
+export type TenantUserUpdateWithoutBranchAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumTenantRoleFieldUpdateOperationsInput | $Enums.TenantRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutUsersNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutTenantsNestedInput
+}
+
+export type TenantUserUncheckedUpdateWithoutBranchAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumTenantRoleFieldUpdateOperationsInput | $Enums.TenantRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type TenantUserCreateWithoutTenantInput = {
   id?: string
   role: $Enums.TenantRole
@@ -464,6 +546,7 @@ export type TenantUserCreateWithoutTenantInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutTenantsInput
+  branchAssignments?: Prisma.BranchUserCreateNestedManyWithoutTenantUserInput
 }
 
 export type TenantUserUncheckedCreateWithoutTenantInput = {
@@ -473,6 +556,7 @@ export type TenantUserUncheckedCreateWithoutTenantInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  branchAssignments?: Prisma.BranchUserUncheckedCreateNestedManyWithoutTenantUserInput
 }
 
 export type TenantUserCreateOrConnectWithoutTenantInput = {
@@ -521,6 +605,7 @@ export type TenantUserCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutUsersInput
+  branchAssignments?: Prisma.BranchUserCreateNestedManyWithoutTenantUserInput
 }
 
 export type TenantUserUncheckedCreateWithoutUserInput = {
@@ -530,6 +615,7 @@ export type TenantUserUncheckedCreateWithoutUserInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  branchAssignments?: Prisma.BranchUserUncheckedCreateNestedManyWithoutTenantUserInput
 }
 
 export type TenantUserCreateOrConnectWithoutUserInput = {
@@ -574,6 +660,7 @@ export type TenantUserUpdateWithoutTenantInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutTenantsNestedInput
+  branchAssignments?: Prisma.BranchUserUpdateManyWithoutTenantUserNestedInput
 }
 
 export type TenantUserUncheckedUpdateWithoutTenantInput = {
@@ -583,6 +670,7 @@ export type TenantUserUncheckedUpdateWithoutTenantInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branchAssignments?: Prisma.BranchUserUncheckedUpdateManyWithoutTenantUserNestedInput
 }
 
 export type TenantUserUncheckedUpdateManyWithoutTenantInput = {
@@ -610,6 +698,7 @@ export type TenantUserUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutUsersNestedInput
+  branchAssignments?: Prisma.BranchUserUpdateManyWithoutTenantUserNestedInput
 }
 
 export type TenantUserUncheckedUpdateWithoutUserInput = {
@@ -619,6 +708,7 @@ export type TenantUserUncheckedUpdateWithoutUserInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branchAssignments?: Prisma.BranchUserUncheckedUpdateManyWithoutTenantUserNestedInput
 }
 
 export type TenantUserUncheckedUpdateManyWithoutUserInput = {
@@ -631,6 +721,35 @@ export type TenantUserUncheckedUpdateManyWithoutUserInput = {
 }
 
 
+/**
+ * Count Type TenantUserCountOutputType
+ */
+
+export type TenantUserCountOutputType = {
+  branchAssignments: number
+}
+
+export type TenantUserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  branchAssignments?: boolean | TenantUserCountOutputTypeCountBranchAssignmentsArgs
+}
+
+/**
+ * TenantUserCountOutputType without action
+ */
+export type TenantUserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TenantUserCountOutputType
+   */
+  select?: Prisma.TenantUserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * TenantUserCountOutputType without action
+ */
+export type TenantUserCountOutputTypeCountBranchAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BranchUserWhereInput
+}
+
 
 export type TenantUserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -642,6 +761,8 @@ export type TenantUserSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   updatedAt?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  branchAssignments?: boolean | Prisma.TenantUser$branchAssignmentsArgs<ExtArgs>
+  _count?: boolean | Prisma.TenantUserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tenantUser"]>
 
 export type TenantUserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -682,6 +803,8 @@ export type TenantUserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type TenantUserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  branchAssignments?: boolean | Prisma.TenantUser$branchAssignmentsArgs<ExtArgs>
+  _count?: boolean | Prisma.TenantUserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TenantUserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
@@ -697,6 +820,7 @@ export type $TenantUserPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     tenant: Prisma.$TenantPayload<ExtArgs>
     user: Prisma.$UserPayload<ExtArgs>
+    branchAssignments: Prisma.$BranchUserPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1102,6 +1226,7 @@ export interface Prisma__TenantUserClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  branchAssignments<T extends Prisma.TenantUser$branchAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantUser$branchAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BranchUserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1536,6 +1661,30 @@ export type TenantUserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many TenantUsers to delete.
    */
   limit?: number
+}
+
+/**
+ * TenantUser.branchAssignments
+ */
+export type TenantUser$branchAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BranchUser
+   */
+  select?: Prisma.BranchUserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BranchUser
+   */
+  omit?: Prisma.BranchUserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BranchUserInclude<ExtArgs> | null
+  where?: Prisma.BranchUserWhereInput
+  orderBy?: Prisma.BranchUserOrderByWithRelationInput | Prisma.BranchUserOrderByWithRelationInput[]
+  cursor?: Prisma.BranchUserWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BranchUserScalarFieldEnum | Prisma.BranchUserScalarFieldEnum[]
 }
 
 /**

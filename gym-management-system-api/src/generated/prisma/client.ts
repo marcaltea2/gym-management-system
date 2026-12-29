@@ -52,6 +52,11 @@ export type Attendance = Prisma.AttendanceModel
  */
 export type AuditLog = Prisma.AuditLogModel
 /**
+ * Model AuthSession
+ * 
+ */
+export type AuthSession = Prisma.AuthSessionModel
+/**
  * Model BranchUser
  * 
  */

@@ -9,6 +9,7 @@ model User {
   platformRole PlatformRole @default(USER)
   createdAt    DateTime     @default(now())
   updatedAt    DateTime     @updatedAt
+  sessions AuthSession[]
   tenants      TenantUser[]
   auditLogs    AuditLog[]
 

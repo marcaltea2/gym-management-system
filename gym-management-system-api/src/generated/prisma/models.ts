@@ -10,6 +10,7 @@
  */
 export type * from './models/Attendance.js'
 export type * from './models/AuditLog.js'
+export type * from './models/AuthSession.js'
 export type * from './models/BranchUser.js'
 export type * from './models/Branch.js'
 export type * from './models/Invoice.js'

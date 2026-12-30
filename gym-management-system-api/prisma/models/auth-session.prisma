@@ -1,5 +1,5 @@
 model AuthSession {
-  id String @id @default(uuid()) @db.Uuid
+  id     String @id @default(uuid()) @db.Uuid
   userId String @db.Uuid
 
   tokenHash String @unique
@@ -7,8 +7,8 @@ model AuthSession {
   userAgent String?
   ipAddress String?
 
-  expiresAt DateTime
-  revokedAt DateTime?
+  expiresAt  DateTime
+  revokedAt  DateTime?
   lastUsedAt DateTime?
 
   createdAt DateTime @default(now())
@@ -19,6 +19,5 @@ model AuthSession {
   @@index([userId, expiresAt])
   @@index([expiresAt])
   @@index([userId, revokedAt])
-
   @@map("auth_sessions")
 }

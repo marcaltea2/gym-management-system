@@ -1979,6 +1979,8 @@ export const AuditLogScalarFieldEnum = {
   entityId: 'entityId',
   oldValues: 'oldValues',
   newValues: 'newValues',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
   createdAt: 'createdAt'
 } as const
 

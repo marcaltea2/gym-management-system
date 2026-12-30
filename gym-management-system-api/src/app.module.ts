@@ -8,6 +8,7 @@ import { DatabaseModule } from './database/database.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { AuthorizationModule } from './authorization/authorization.module.js';
 import { loggerConfig } from './config/logger.config.js';
+import { AuditLogModule } from './audit-log/audit-log.module.js';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { loggerConfig } from './config/logger.config.js';
     DatabaseModule,
     AuthModule,
     AuthorizationModule,
+    AuditLogModule,
   ],
   controllers: [AppController],
   providers: [AppService],

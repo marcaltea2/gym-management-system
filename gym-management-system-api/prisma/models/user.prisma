@@ -1,15 +1,15 @@
 model User {
-  id           String       @id @default(uuid()) @db.Uuid
-  email        String       @unique
+  id           String        @id @default(uuid()) @db.Uuid
+  email        String        @unique
   passwordHash String
   firstName    String
   lastName     String
   phone        String?
-  status       UserStatus   @default(ACTIVE)
-  platformRole PlatformRole @default(USER)
-  createdAt    DateTime     @default(now())
-  updatedAt    DateTime     @updatedAt
-  sessions AuthSession[]
+  status       UserStatus    @default(ACTIVE)
+  platformRole PlatformRole  @default(USER)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  sessions     AuthSession[]
   tenants      TenantUser[]
   auditLogs    AuditLog[]
 

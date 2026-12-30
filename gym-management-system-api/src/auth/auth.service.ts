@@ -17,21 +17,26 @@ import type { RegisterDto } from './dto/register.dto.js';
 import type { LoginDto } from './dto/login.dto.js';
 import type { JwtPayload } from './interfaces/jwt-payload.interface.js';
 
+import { PinoLogger } from 'nestjs-pino';
 @Injectable()
 export class AuthService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService,
-  ) {}
+    private readonly logger: PinoLogger,
+  ) {
+    this.logger.setContext(AuthService.name);
+  }
 
   // ---------------------------------------
   // REGISTER
   // ---------------------------------------
 
   async register(dto: RegisterDto) {
-
     const email = dto.email.trim().toLowerCase();
+
+    this.logger.info({ email }, 'Registration attempt');
 
     const existingUser = await this.prisma.user.findUnique({
       where: {
@@ -40,6 +45,10 @@ export class AuthService {
     });
 
     if (existingUser) {
+      this.logger.warn(
+        { email },
+        'Registration failed: email is already registered',
+      );
       throw new ConflictException('Email is already registered');
     }
 
@@ -65,6 +74,14 @@ export class AuthService {
       },
     });
 
+    this.logger.info(
+      {
+        userId: user.id,
+        email: user.email,
+      },
+      'Registration successful: account created',
+    );
+
     return {
       message: 'Account registered successfully',
       user,
@@ -76,17 +93,26 @@ export class AuthService {
   // ---------------------------------------
 
   async login(dto: LoginDto) {
+    const email = dto.email.trim().toLowerCase();
+
+    this.logger.info({ email }, 'Login attempt');
+
     const user = await this.prisma.user.findUnique({
-      where: {
-        email: dto.email,
-      },
+      where: { email },
     });
 
     if (!user) {
+      this.logger.warn({ email }, 'Login failed: user not found');
+
       throw new UnauthorizedException('Invalid email or password');
     }
 
     if (user.status !== 'ACTIVE') {
+      this.logger.warn(
+        { userId: user.id, status: user.status },
+        'Login failed: account is not active',
+      );
+
       throw new UnauthorizedException('Account is not active');
     }
 
@@ -96,6 +122,8 @@ export class AuthService {
     );
 
     if (!isPasswordValid) {
+      this.logger.warn({ userId: user.id }, 'Login failed: invalid password');
+
       throw new UnauthorizedException('Invalid email or password');
     }
 
@@ -128,6 +156,18 @@ export class AuthService {
       },
     });
 
+    this.logger.info(
+      {
+        userId: user.id,
+        sessionId,
+        accessTokenExpiresIn: this.configService.getOrThrow(
+          'JWT_ACCESS_EXPIRES_IN',
+        ),
+        refreshTokenExpiresAt: refreshExpiresAt,
+      },
+      'Login successful: authentication session created',
+    );
+
     return {
       message: 'Login successful',
       accessToken,
@@ -142,10 +182,6 @@ export class AuthService {
     };
   }
 
-  // ---------------------------------------
-  // REFRESH TOKEN
-  // ---------------------------------------
-
   async refresh(refreshToken: string) {
     let payload: JwtPayload;
 
@@ -154,6 +190,8 @@ export class AuthService {
         secret: this.configService.getOrThrow<string>('JWT_REFRESH_SECRET'),
       });
     } catch {
+      this.logger.warn('Refresh failed: invalid or expired refresh token');
+
       throw new UnauthorizedException('Invalid or expired refresh token');
     }
 
@@ -173,6 +211,14 @@ export class AuthService {
       session.expiresAt <= new Date() ||
       session.user.status !== 'ACTIVE'
     ) {
+      this.logger.warn(
+        {
+          sessionId: payload.sid,
+          userId: payload.sub,
+        },
+        'Refresh failed: invalid or expired session',
+      );
+
       throw new UnauthorizedException('Invalid or expired session');
     }
 
@@ -188,6 +234,14 @@ export class AuthService {
           revokedAt: new Date(),
         },
       });
+
+      this.logger.warn(
+        {
+          userId: session.userId,
+          sessionId: session.id,
+        },
+        'Security event: refresh token reuse detected; session revoked',
+      );
 
       throw new UnauthorizedException(
         'Refresh token reuse detected. Please log in again.',
@@ -212,7 +266,6 @@ export class AuthService {
     const newHash = this.hashToken(newRefreshToken);
     const newExpiresAt = this.getTokenExpiration(newRefreshToken);
 
-    // Atomic rotation: only the request holding the current token can win.
     const updated = await this.prisma.authSession.updateMany({
       where: {
         id: session.id,
@@ -231,8 +284,24 @@ export class AuthService {
     });
 
     if (updated.count !== 1) {
+      this.logger.warn(
+        {
+          userId: session.userId,
+          sessionId: session.id,
+        },
+        'Refresh failed: token rotation conflict or token already used',
+      );
+
       throw new UnauthorizedException('Refresh token has already been used');
     }
+
+    this.logger.info(
+      {
+        userId: session.userId,
+        sessionId: session.id,
+      },
+      'Refresh successful: tokens rotated',
+    );
 
     return {
       accessToken: newAccessToken,
@@ -245,7 +314,7 @@ export class AuthService {
   // ---------------------------------------
 
   async logout(userId: string, sessionId: string) {
-    await this.prisma.authSession.updateMany({
+    const result = await this.prisma.authSession.updateMany({
       where: {
         id: sessionId,
         userId,
@@ -255,6 +324,24 @@ export class AuthService {
         revokedAt: new Date(),
       },
     });
+
+    if (result.count === 1) {
+      this.logger.info(
+        {
+          userId,
+          sessionId,
+        },
+        'Logout successful: authentication session revoked',
+      );
+    } else {
+      this.logger.warn(
+        {
+          userId,
+          sessionId,
+        },
+        'Logout attempted: session was not found or already revoked',
+      );
+    }
 
     return {
       message: 'Logged out successfully',

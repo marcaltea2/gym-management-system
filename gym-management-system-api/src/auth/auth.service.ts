@@ -5,19 +5,17 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
-
 import * as argon2 from 'argon2';
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
-
 import type { SignOptions } from 'jsonwebtoken';
-
 import { PrismaService } from '../database/prisma.service.js';
-
 import type { RegisterDto } from './dto/register.dto.js';
 import type { LoginDto } from './dto/login.dto.js';
 import type { JwtPayload } from './interfaces/jwt-payload.interface.js';
-
+import { AuditLogService } from '../audit-log/audit-log.service.js';
 import { PinoLogger } from 'nestjs-pino';
+import { AuditAction } from '../generated/prisma/enums.js';
+
 @Injectable()
 export class AuthService {
   constructor(
@@ -25,6 +23,7 @@ export class AuthService {
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService,
     private readonly logger: PinoLogger,
+    private readonly auditlog: AuditLogService,
   ) {
     this.logger.setContext(AuthService.name);
   }
@@ -33,15 +32,19 @@ export class AuthService {
   // REGISTER
   // ---------------------------------------
 
-  async register(dto: RegisterDto) {
+  async register(
+    dto: RegisterDto,
+    metadata: {
+      ipAddress?: string;
+      userAgent?: string;
+    },
+  ) {
     const email = dto.email.trim().toLowerCase();
 
     this.logger.info({ email }, 'Registration attempt');
 
     const existingUser = await this.prisma.user.findUnique({
-      where: {
-        email: email,
-      },
+      where: { email },
     });
 
     if (existingUser) {
@@ -49,6 +52,18 @@ export class AuthService {
         { email },
         'Registration failed: email is already registered',
       );
+
+      await this.auditlog.log({
+        action: AuditAction.CREATE,
+        entityType: 'User',
+        ipAddress: metadata.ipAddress,
+        userAgent: metadata.userAgent,
+        newValues: {
+          status: 'FAILED',
+          reason: 'EMAIL_ALREADY_REGISTERED',
+        },
+      });
+
       throw new ConflictException('Email is already registered');
     }
 
@@ -56,7 +71,7 @@ export class AuthService {
 
     const user = await this.prisma.user.create({
       data: {
-        email: dto.email,
+        email,
         passwordHash,
         firstName: dto.firstName,
         lastName: dto.lastName,
@@ -82,6 +97,22 @@ export class AuthService {
       'Registration successful: account created',
     );
 
+    await this.auditlog.log({
+      userId: user.id,
+      action: AuditAction.CREATE,
+      entityType: 'User',
+      entityId: user.id,
+      ipAddress: metadata.ipAddress,
+      userAgent: metadata.userAgent,
+      newValues: {
+        status: 'SUCCESS',
+        email: user.email,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        platformRole: user.platformRole,
+      },
+    });
+
     return {
       message: 'Account registered successfully',
       user,
@@ -92,7 +123,13 @@ export class AuthService {
   // LOGIN
   // ---------------------------------------
 
-  async login(dto: LoginDto) {
+  async login(
+    dto: LoginDto,
+    metadata: {
+      ipAddress?: string;
+      userAgent?: string;
+    },
+  ) {
     const email = dto.email.trim().toLowerCase();
 
     this.logger.info({ email }, 'Login attempt');
@@ -104,14 +141,41 @@ export class AuthService {
     if (!user) {
       this.logger.warn({ email }, 'Login failed: user not found');
 
+      await this.auditlog.log({
+        action: AuditAction.LOGIN,
+        entityType: 'Authentication',
+        ipAddress: metadata.ipAddress,
+        userAgent: metadata.userAgent,
+        newValues: {
+          status: 'FAILED',
+          reason: 'USER_NOT_FOUND',
+        },
+      });
+
       throw new UnauthorizedException('Invalid email or password');
     }
 
     if (user.status !== 'ACTIVE') {
       this.logger.warn(
-        { userId: user.id, status: user.status },
+        {
+          userId: user.id,
+          status: user.status,
+        },
         'Login failed: account is not active',
       );
+
+      await this.auditlog.log({
+        userId: user.id,
+        action: AuditAction.LOGIN,
+        entityType: 'User',
+        entityId: user.id,
+        ipAddress: metadata.ipAddress,
+        userAgent: metadata.userAgent,
+        newValues: {
+          status: 'FAILED',
+          reason: 'ACCOUNT_INACTIVE',
+        },
+      });
 
       throw new UnauthorizedException('Account is not active');
     }
@@ -123,6 +187,19 @@ export class AuthService {
 
     if (!isPasswordValid) {
       this.logger.warn({ userId: user.id }, 'Login failed: invalid password');
+
+      await this.auditlog.log({
+        userId: user.id,
+        action: AuditAction.LOGIN,
+        entityType: 'User',
+        entityId: user.id,
+        ipAddress: metadata.ipAddress,
+        userAgent: metadata.userAgent,
+        newValues: {
+          status: 'FAILED',
+          reason: 'INVALID_PASSWORD',
+        },
+      });
 
       throw new UnauthorizedException('Invalid email or password');
     }
@@ -168,6 +245,19 @@ export class AuthService {
       'Login successful: authentication session created',
     );
 
+    await this.auditlog.log({
+      userId: user.id,
+      action: AuditAction.LOGIN,
+      entityType: 'User',
+      entityId: user.id,
+      ipAddress: metadata.ipAddress,
+      userAgent: metadata.userAgent,
+      newValues: {
+        status: 'SUCCESS',
+        sessionId,
+      },
+    });
+
     return {
       message: 'Login successful',
       accessToken,
@@ -181,6 +271,10 @@ export class AuthService {
       },
     };
   }
+
+  // ---------------------------------------
+  // REFRESH TOKEN
+  // ---------------------------------------
 
   async refresh(refreshToken: string) {
     let payload: JwtPayload;
@@ -312,8 +406,18 @@ export class AuthService {
   // ---------------------------------------
   // LOGOUT
   // ---------------------------------------
+  // ---------------------------------------
+  // LOGOUT
+  // ---------------------------------------
 
-  async logout(userId: string, sessionId: string) {
+  async logout(
+    userId: string,
+    sessionId: string,
+    metadata: {
+      ipAddress?: string;
+      userAgent?: string;
+    },
+  ) {
     const result = await this.prisma.authSession.updateMany({
       where: {
         id: sessionId,
@@ -333,6 +437,19 @@ export class AuthService {
         },
         'Logout successful: authentication session revoked',
       );
+
+      await this.auditlog.log({
+        userId,
+        action: AuditAction.LOGOUT,
+        entityType: 'AuthSession',
+        entityId: sessionId,
+        ipAddress: metadata.ipAddress,
+        userAgent: metadata.userAgent,
+        newValues: {
+          status: 'SUCCESS',
+          sessionId,
+        },
+      });
     } else {
       this.logger.warn(
         {
@@ -341,6 +458,20 @@ export class AuthService {
         },
         'Logout attempted: session was not found or already revoked',
       );
+
+      await this.auditlog.log({
+        userId,
+        action: AuditAction.LOGOUT,
+        entityType: 'AuthSession',
+        entityId: sessionId,
+        ipAddress: metadata.ipAddress,
+        userAgent: metadata.userAgent,
+        newValues: {
+          status: 'FAILED',
+          reason: 'SESSION_NOT_FOUND_OR_ALREADY_REVOKED',
+          sessionId,
+        },
+      });
     }
 
     return {

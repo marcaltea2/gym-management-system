@@ -10,20 +10,12 @@ import {
   UseGuards,
 } from '@nestjs/common';
 
-import {
-  SkipThrottle,
-  Throttle,
-  ThrottlerGuard,
-} from '@nestjs/throttler';
-
+import { SkipThrottle, Throttle, ThrottlerGuard } from '@nestjs/throttler';
 import type { Request, Response } from 'express';
-
 import { AuthService } from './auth.service.js';
 import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
-
 import { registerSchema } from './dto/register.dto.js';
 import { loginSchema } from './dto/login.dto.js';
-
 import type { RegisterDto } from './dto/register.dto.js';
 import type { LoginDto } from './dto/login.dto.js';
 import type { JwtPayload } from './interfaces/jwt-payload.interface.js';
@@ -50,7 +42,11 @@ export class AuthController {
     },
   })
   @HttpCode(HttpStatus.CREATED)
-  async register(@Body() body: unknown) {
+  async register(
+    @Body() body: unknown,
+    @Req() request: Request,
+    @Res({ passthrough: true }) response: Response,
+  ) {
     const result = registerSchema.safeParse(body);
 
     if (!result.success) {
@@ -59,7 +55,10 @@ export class AuthController {
 
     const dto: RegisterDto = result.data;
 
-    return this.authService.register(dto);
+    return this.authService.register(dto, {
+      ipAddress: request.ip,
+      userAgent: request.headers['user-agent'],
+    });
   }
 
   // ---------------------------------------
@@ -76,6 +75,7 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   async login(
     @Body() body: unknown,
+    @Req() request: Request,
     @Res({ passthrough: true }) response: Response,
   ) {
     const result = loginSchema.safeParse(body);
@@ -86,8 +86,13 @@ export class AuthController {
 
     const dto: LoginDto = result.data;
 
-    const { refreshToken, ...loginResponse } =
-      await this.authService.login(dto);
+    const { refreshToken, ...loginResponse } = await this.authService.login(
+      dto,
+      {
+        ipAddress: request.ip,
+        userAgent: request.headers['user-agent'],
+      },
+    );
 
     response.cookie('refreshToken', refreshToken, {
       httpOnly: true,
@@ -151,7 +156,10 @@ export class AuthController {
   ) {
     const { sub, sid } = request.user;
 
-    const result = await this.authService.logout(sub, sid);
+    const result = await this.authService.logout(sub, sid, {
+      ipAddress: request.ip,
+      userAgent: request.headers['user-agent'],
+    });
 
     response.clearCookie('refreshToken', {
       httpOnly: true,

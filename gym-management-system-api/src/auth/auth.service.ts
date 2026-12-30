@@ -51,7 +51,6 @@ export class AuthService {
         passwordHash,
         firstName: dto.firstName,
         lastName: dto.lastName,
-        phone: dto.phone,
         platformRole: 'USER',
       },
       select: {

@@ -27,13 +27,15 @@ import { ThrottlerModule } from '@nestjs/throttler';
       }),
     }),
 
-    ThrottlerModule.forRoot([
-      {
-        ttl: 60000,
-        limit: 5,
-      },
-    ]),
-    
+    ThrottlerModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => [
+        {
+          ttl: configService.getOrThrow<number>('THROTTLE_TTL'),
+          limit: configService.getOrThrow<number>('THROTTLE_LIMIT'),
+        },
+      ],
+    }),
   ],
   controllers: [AuthController],
   providers: [AuthService, JwtStrategy, JwtAuthGuard],

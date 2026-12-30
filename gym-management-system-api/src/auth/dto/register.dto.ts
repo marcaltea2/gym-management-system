@@ -17,10 +17,6 @@ export const registerSchema = z.object({
     .trim()
     .min(1, 'Last name is required')
     .max(100),
-
-  phone: z.string()
-    .trim()
-    .optional(),
 });
 
 export type RegisterDto = z.infer<typeof registerSchema>;

@@ -228,6 +228,8 @@ export class AuthService {
       data: {
         id: sessionId,
         userId: user.id,
+        userAgent: metadata.userAgent,
+        ipAddress: metadata.ipAddress,
         tokenHash: refreshTokenHash,
         expiresAt: refreshExpiresAt,
       },
@@ -403,9 +405,6 @@ export class AuthService {
     };
   }
 
-  // ---------------------------------------
-  // LOGOUT
-  // ---------------------------------------
   // ---------------------------------------
   // LOGOUT
   // ---------------------------------------

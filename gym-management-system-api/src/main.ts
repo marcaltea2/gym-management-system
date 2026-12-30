@@ -18,9 +18,6 @@ async function bootstrap() {
     'http://localhost:3001',
   );
 
-  // Pino logger
-  app.useLogger(app.get(Logger));
-
   // API versioning through URL prefix
   app.setGlobalPrefix('api/v1');
 
@@ -37,6 +34,12 @@ async function bootstrap() {
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   });
+
+  // Use Pino as NestJS's application logger
+  app.useLogger(app.get(Logger));
+
+  // Flush buffered startup logs
+  app.flushLogs();
 
   await app.listen(port);
 

@@ -15,6 +15,7 @@ import type { JwtPayload } from './interfaces/jwt-payload.interface.js';
 import { AuditLogService } from '../audit-log/audit-log.service.js';
 import { PinoLogger } from 'nestjs-pino';
 import { AuditAction } from '../generated/prisma/enums.js';
+import { RequestMetadata } from './types/meta-data.types.js';
 
 @Injectable()
 export class AuthService {
@@ -34,10 +35,7 @@ export class AuthService {
 
   async register(
     dto: RegisterDto,
-    metadata: {
-      ipAddress?: string;
-      userAgent?: string;
-    },
+    metadata: RequestMetadata,
   ) {
     const email = dto.email.trim().toLowerCase();
 
@@ -125,10 +123,7 @@ export class AuthService {
 
   async login(
     dto: LoginDto,
-    metadata: {
-      ipAddress?: string;
-      userAgent?: string;
-    },
+    metadata: RequestMetadata,
   ) {
     const email = dto.email.trim().toLowerCase();
 
@@ -412,10 +407,7 @@ export class AuthService {
   async logout(
     userId: string,
     sessionId: string,
-    metadata: {
-      ipAddress?: string;
-      userAgent?: string;
-    },
+    metadata: RequestMetadata,
   ) {
     const result = await this.prisma.authSession.updateMany({
       where: {

@@ -54,11 +54,12 @@ export class AuthController {
     }
 
     const dto: RegisterDto = result.data;
-
-    return this.authService.register(dto, {
+    const metadata = {
       ipAddress: request.ip,
       userAgent: request.headers['user-agent'],
-    });
+    };
+
+    return this.authService.register(dto, metadata);
   }
 
   // ---------------------------------------
@@ -85,13 +86,14 @@ export class AuthController {
     }
 
     const dto: LoginDto = result.data;
+    const metadata = {
+      ipAddress: request.ip,
+      userAgent: request.headers['user-agent'],
+    };
 
     const { refreshToken, ...loginResponse } = await this.authService.login(
       dto,
-      {
-        ipAddress: request.ip,
-        userAgent: request.headers['user-agent'],
-      },
+      metadata,
     );
 
     response.cookie('refreshToken', refreshToken, {
@@ -155,11 +157,12 @@ export class AuthController {
     @Res({ passthrough: true }) response: Response,
   ) {
     const { sub, sid } = request.user;
-
-    const result = await this.authService.logout(sub, sid, {
+    const metadata = {
       ipAddress: request.ip,
       userAgent: request.headers['user-agent'],
-    });
+    };
+
+    const result = await this.authService.logout(sub, sid, metadata);
 
     response.clearCookie('refreshToken', {
       httpOnly: true,

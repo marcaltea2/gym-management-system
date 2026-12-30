@@ -4,9 +4,11 @@ import { AppModule } from './app.module.js';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import { ConfigService } from '@nestjs/config';
+import { Logger } from 'nestjs-pino';
+import { buffer } from 'stream/consumers';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, { bufferLogs: true });
 
   const configService = app.get(ConfigService);
 
@@ -15,6 +17,9 @@ async function bootstrap() {
     'FRONTEND_URL',
     'http://localhost:3001',
   );
+
+  // Pino logger
+  app.useLogger(app.get(Logger));
 
   // API versioning through URL prefix
   app.setGlobalPrefix('api/v1');
